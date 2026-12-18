@@ -1,0 +1,13 @@
+pub const GRID: u16 = 1000;
+pub const MAX_ROUNDS: u8 = 12;
+pub const MAX_LINES: usize = 6;
+pub const MAX_WAIT_MS: u16 = 10_000;
+pub const MAX_SCROLL: i16 = 30;
+pub const SHOT_EDGE: u32 = 1280;
+pub const JPEG_QUALITY: u8 = 70;
+pub const LOG_BYTES: usize = 2048;
+pub const SETTLE_MS: u16 = 400;
+pub const TAKEOVER_PX: i32 = 40;
+pub const SPOKEN_SCROLL: i16 = 5;
+pub const MAX_HOLD_MS: u16 = 10_000;
+pub const MAX_REPEAT: u8 = 50;
