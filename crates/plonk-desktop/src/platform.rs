@@ -81,6 +81,10 @@ pub fn start_app(id: &str) -> Result<()> {
 }
 
 #[cfg(target_os = "linux")]
+#[expect(
+    clippy::unnecessary_wraps,
+    reason = "the same signature as on Windows and macOS, where listing apps can fail"
+)]
 pub fn list_apps() -> Result<String> {
     let user = env::home_dir().map(|home| home.join(".local/share"));
     let shared = env::var("XDG_DATA_DIRS").unwrap_or_else(|_| "/usr/local/share:/usr/share".into());
