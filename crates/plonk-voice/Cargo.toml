@@ -1,0 +1,25 @@
+[package]
+name = "plonk-voice"
+description = "the ears of plonk: microphone capture and local speech to text"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[features]
+default = ["speech"]
+speech = ["dep:tts"]
+whisper = ["dep:whisper-rs"]
+
+[dependencies]
+arrayvec.workspace = true
+cpal.workspace = true
+plonk-core.workspace = true
+plonk-fetch.workspace = true
+pharynx.workspace = true
+thiserror.workspace = true
+tts = { workspace = true, optional = true }
+whisper-rs = { workspace = true, optional = true }
+
+[lints]
+workspace = true
