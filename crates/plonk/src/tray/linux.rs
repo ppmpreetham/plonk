@@ -5,10 +5,9 @@ use ksni::blocking::{Handle, TrayMethods};
 use ksni::menu::{CheckmarkItem, StandardItem};
 use ksni::{Icon, MenuItem, ToolTip};
 
-use crate::config::{TRAY, TRAY_ICON, TRAY_SIZE};
+use crate::config::{APP_NAME, TRAY, TRAY_ICON, TRAY_SIZE};
 use crate::signal::{Flags, Item, Signal};
 
-const NAME: &str = "plonk";
 const WAIT_FOR_PANEL: bool = true;
 
 pub struct Tray {
@@ -42,16 +41,16 @@ impl Menu {
 
 impl ksni::Tray for Menu {
     fn id(&self) -> String {
-        NAME.into()
+        APP_NAME.into()
     }
 
     fn title(&self) -> String {
-        NAME.into()
+        APP_NAME.into()
     }
 
     fn tool_tip(&self) -> ToolTip {
         ToolTip {
-            title: NAME.into(),
+            title: APP_NAME.into(),
             ..ToolTip::default()
         }
     }
