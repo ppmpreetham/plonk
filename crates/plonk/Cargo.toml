@@ -1,0 +1,59 @@
+[package]
+name = "plonk"
+description = "a voice and screen agent for every desktop and every model"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[package.metadata.packager]
+product-name = "plonk"
+identifier = "dev.plonk.app"
+category = "Productivity"
+icons = ["../../assets/icon.png", "../../assets/icon.ico", "../../assets/icon.icns"]
+before-packaging-command = "cargo build --release -p plonk"
+out-dir = "../../target/packages"
+
+[package.metadata.packager.macos]
+info-plist-path = "../../assets/Info.plist"
+
+[features]
+default = ["speech", "whisper"]
+speech = ["plonk-voice/speech"]
+whisper = ["plonk-voice/whisper"]
+
+[dependencies]
+plonk-core.workspace = true
+plonk-fetch.workspace = true
+plonk-model.workspace = true
+plonk-panel.workspace = true
+plonk-prefs.workspace = true
+plonk-desktop.workspace = true
+plonk-voice.workspace = true
+arrayvec.workspace = true
+futures.workspace = true
+global-hotkey.workspace = true
+gpui.workspace = true
+gpui-kit.workspace = true
+gpui_platform.workspace = true
+miette = { workspace = true, features = ["fancy"] }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[target.'cfg(not(target_os = "linux"))'.dependencies]
+tray-icon.workspace = true
+
+[build-dependencies]
+winresource.workspace = true
+
+[target.'cfg(target_os = "windows")'.dependencies]
+raw-window-handle.workspace = true
+winsafe.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+ashpd.workspace = true
+ksni.workspace = true
+
+[lints]
+workspace = true
