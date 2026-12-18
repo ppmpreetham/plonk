@@ -1,0 +1,64 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: plonk
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: plonk
+      - uses: actions/checkout@v4
+        with:
+          repository: ppmpreetham/pharynx
+          ref: 26b3bc15bbf7c9ddb92eb371f9127a1b474246d3
+          path: pharynx
+      - name: install linux libraries
+        if: runner.os == 'Linux'
+        run: >
+          sudo apt-get update && sudo apt-get install -y
+          clang cmake libasound2-dev libdbus-1-dev libegl-dev libgbm-dev libpipewire-0.3-dev
+          libwayland-dev libxcb1-dev libxcb-randr0-dev libxcb-shm0-dev libxdo-dev
+          libspeechd-dev libxkbcommon-dev libxkbcommon-x11-dev
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: plonk
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+      - run: cargo test --workspace
+      - run: cargo build --release -p plonk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plonk-${{ runner.os }}
+          path: |
+            plonk/target/release/plonk
+            plonk/target/release/plonk.exe
+
+  website:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      - run: npm ci
+      - run: npm run build

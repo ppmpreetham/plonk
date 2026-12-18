@@ -1,0 +1,66 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: plonk
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: plonk
+      - uses: actions/checkout@v4
+        with:
+          repository: ppmpreetham/pharynx
+          ref: 26b3bc15bbf7c9ddb92eb371f9127a1b474246d3
+          path: pharynx
+      - name: install linux libraries
+        if: runner.os == 'Linux'
+        run: >
+          sudo apt-get update && sudo apt-get install -y
+          clang cmake libasound2-dev libdbus-1-dev libegl-dev libgbm-dev libpipewire-0.3-dev
+          libwayland-dev libxcb1-dev libxcb-randr0-dev libxcb-shm0-dev libxdo-dev
+          libspeechd-dev libxkbcommon-dev libxkbcommon-x11-dev
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: plonk
+      - run: cargo install cargo-packager --locked
+      - run: cargo packager --release
+        working-directory: plonk/crates/plonk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages-${{ runner.os }}
+          if-no-files-found: error
+          path: |
+            plonk/target/packages/*.exe
+            plonk/target/packages/*.dmg
+            plonk/target/packages/*.deb
+            plonk/target/packages/*.AppImage
+
+  release:
+    needs: package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: packages
+          merge-multiple: true
+      - run: sha256sum -- * > SHA256SUMS
+        working-directory: packages
+      - uses: softprops/action-gh-release@v2
+        with:
+          draft: true
+          files: packages/*
