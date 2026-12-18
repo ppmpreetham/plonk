@@ -1,0 +1,26 @@
+use std::time::Duration;
+
+pub const TIMEOUT: Duration = Duration::from_secs(90);
+pub const LIST_TIMEOUT: Duration = Duration::from_secs(15);
+pub const MAX_TOKENS: u16 = 1024;
+pub const ANTHROPIC_VERSION: &str = "2023-06-01";
+pub const OPENCODE_USER: &str = "opencode";
+pub const DEFAULT_MODEL: &str = "default";
+pub const CLIENT_NAME: &str = "plonk";
+pub const T3_HOME: &str = ".t3";
+pub const T3_RUNTIME: &str = "userdata/server-runtime.json";
+pub const T3_WAIT: Duration = Duration::from_secs(120);
+pub const T3_WAIT_MS: u64 = 45_000;
+pub const SIGN_IN_TIMEOUT: Duration = Duration::from_secs(300);
+pub const KNOCK_TIMEOUT: Duration = Duration::from_millis(250);
+pub const SERVICE_FILE: &str = "opencode/service.json";
+pub const CLAUDE_MODELS: [&str; 5] = [DEFAULT_MODEL, "haiku", "sonnet", "opus", "fable"];
+pub const CATALOGUE: &str = "https://models.dev/api.json";
+pub const CATALOGUE_BYTES: u64 = 64 * 1024 * 1024;
+pub const SESSION_TITLE: &str = "plonk";
+pub const ERROR_EXCERPT: u64 = 2000;
+pub const REASON: usize = 200;
+pub const CUSTOM: &str = "custom";
+pub const CUSTOM_BASE_ENV: &str = "PLONK_BASE_URL";
+pub const DATA: &str = "data:";
+pub const DONE: &str = "[DONE]";
