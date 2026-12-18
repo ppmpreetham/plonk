@@ -1,0 +1,10 @@
+disallowed-types = [
+    { path = "std::sync::Arc", reason = "share by reference or by channel" },
+    { path = "std::rc::Rc", reason = "share by reference" },
+    { path = "std::cell::RefCell", reason = "borrow at compile time" },
+    { path = "std::cell::Cell", reason = "borrow at compile time" },
+]
+disallowed-methods = [
+    { path = "core::clone::Clone::clone", reason = "borrow instead of copying" },
+]
+pass-by-value-size-limit = 512

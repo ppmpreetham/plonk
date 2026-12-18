@@ -1,0 +1,81 @@
+[workspace]
+members = ["crates/*"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+license = "MIT"
+
+[workspace.dependencies]
+plonk-core = { path = "crates/plonk-core" }
+plonk-fetch = { path = "crates/plonk-fetch" }
+plonk-model = { path = "crates/plonk-model" }
+plonk-panel = { path = "crates/plonk-panel" }
+plonk-prefs = { path = "crates/plonk-prefs" }
+plonk-desktop = { path = "crates/plonk-desktop" }
+plonk-voice = { path = "crates/plonk-voice", default-features = false }
+pharynx = { path = "../pharynx/crates/pharynx" }
+arboard = "3.7"
+arrayvec = "0.7"
+auto-launch = "0.6"
+ashpd = { version = "0.14", default-features = false, features = ["async-io", "global_shortcuts"] }
+base64 = "0.22"
+cpal = "0.18"
+enigo = "0.6"
+futures = "0.3"
+global-hotkey = "0.11"
+gpui-kit = { version = "1", default-features = false, features = ["gpui-fast", "component", "assets"] }
+gpui = { package = "gpui-fast", version = "0.1.23" }
+gpui_platform = { package = "gpui-fast-platform", version = "0.1.23" }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+ksni = { version = "0.3.9", default-features = false, features = ["async-io", "blocking"] }
+miette = "7.6"
+muxide = { version = "0.5", default-features = false }
+open = "5.4"
+openh264 = "0.9"
+sha2 = "0.11"
+raw-window-handle = "0.6"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tray-icon = { version = "0.28", default-features = false }
+tts = "0.26"
+ureq = { version = "3.6", default-features = false, features = ["gzip", "rustls"] }
+whisper-rs = "0.16"
+winresource = "0.1"
+winsafe = { version = "0.0.29", features = ["gdi", "user"] }
+xa11y = { version = "0.16", default-features = false }
+xcap = "0.10"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+clone_on_ref_ptr = "deny"
+disallowed_methods = "deny"
+disallowed_types = "deny"
+unwrap_used = "deny"
+expect_used = "deny"
+wildcard_imports = "deny"
+module_name_repetitions = "allow"
+missing_errors_doc = "allow"
+cast_possible_truncation = "allow"
+cast_precision_loss = "allow"
+cast_sign_loss = "allow"
+
+[profile.dev]
+debug = false
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
