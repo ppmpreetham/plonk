@@ -6,6 +6,8 @@
   
 A tiny notch at the top of your screen that listens, looks, and does the work for you, with any model.
 
+**[plonk.preetham.top](https://plonk.preetham.top)** · [Download](https://github.com/ppmpreetham/plonk/releases/latest)
+
 <img src="website/public/og.png" alt="plonk opengraph">
 <img src="assets/readme/demo.gif" width="800" alt="plonk hears 'email Sam that I'm running 10 minutes late', opens a new email, types the address and subject, pastes the message, asks before sending, and sends it">
 
