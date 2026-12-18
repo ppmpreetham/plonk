@@ -31,6 +31,8 @@ jobs:
           clang cmake libasound2-dev libdbus-1-dev libegl-dev libgbm-dev libpipewire-0.3-dev
           libwayland-dev libxcb1-dev libxcb-randr0-dev libxcb-shm0-dev libxdo-dev
           libspeechd-dev libxkbcommon-dev libxkbcommon-x11-dev
+          libfontconfig-dev libfreetype-dev libx11-dev libx11-xcb-dev libxi-dev libxtst-dev
+          libvulkan-dev libudev-dev pkg-config
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy, rustfmt
