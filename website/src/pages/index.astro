@@ -1,0 +1,311 @@
+---
+import Base from "../layouts/Base.astro";
+import Hands from "../components/Hands.astro";
+import Hero from "../components/Hero.astro";
+import Icon from "../components/Icon.astro";
+import Models from "../components/Models.astro";
+import Systems from "../components/Systems.astro";
+import Nav from "../components/Nav.astro";
+import Safety from "../components/Safety.astro";
+import Skins from "../components/Skins.astro";
+import Talk from "../components/Talk.astro";
+import { at, compare, description, download, faq, name, repo, tagline, version } from "../data";
+---
+
+<Base
+  title={`${name}: ${tagline.toLowerCase()}`}
+  description={description}
+>
+  <Nav />
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <h1 id="hero-title">plonk.</h1>
+      <p class="pitch">
+        A tiny notch that listens, looks at your screen, and does exactly what
+        you tell it to. Works with any model.
+      </p>
+      <div class="actions">
+        <a class="button primary" href={download}>
+          <Icon name="download" />
+          Download
+        </a>
+        <a class="button" href={repo}>
+          <Icon name="github" />
+          Source
+        </a>
+      </div>
+      <Hero />
+    </section>
+
+    <Systems />
+
+    <section id="talk" class="section wrap" aria-labelledby="talk-title">
+      <h2 id="talk-title">Talk to it like a person.</h2>
+      <Talk />
+    </section>
+
+    <section id="hands" class="section wrap" aria-labelledby="hands-title">
+      <h2 id="hands-title">Hands that do what yours do.</h2>
+      <Hands />
+    </section>
+
+    <section id="models" class="section wrap" aria-labelledby="models-title">
+      <h2 id="models-title">Any brain. Even the one you already pay for.</h2>
+      <Models />
+    </section>
+
+    <section id="looks" class="section wrap" aria-labelledby="looks-title">
+      <h2 id="looks-title">Make it yours.</h2>
+      <p class="lead">
+        Pick any skin that you want, it's all about personalization!
+      </p>
+      <Skins />
+    </section>
+
+    <section id="safety" class="section wrap" aria-labelledby="safety-title">
+      <h2 id="safety-title">It asks before anything you can't undo.</h2>
+      <Safety />
+    </section>
+
+    <section id="compare" class="section wrap" aria-labelledby="compare-title">
+      <h2 id="compare-title">How it stacks up.</h2>
+      <p class="lead">*Last updated on December 2026.</p>
+      <div class="table">
+        <table>
+          <thead>
+            <tr>
+              <th></th>
+              {compare.columns.map((name, at) => (
+                <th class:list={{ us: at === 0 }}>{name}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {compare.rows.map(([label, ...cells]) => (
+              <tr>
+                <th>{label}</th>
+                {cells.map((cell, at) => (
+                  <td class:list={{ us: at === 0 }}>{cell}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="faq" class="section wrap" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions.</h2>
+      <div class="faq">
+        {faq.map(({ q, a }) => (
+          <details>
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <section class="get" aria-labelledby="get-title">
+      <img src={at("icon.png")} alt="" width="64" height="64" />
+      <h2 id="get-title">
+        Use your computer.
+        <br />
+        Hands free.
+      </h2>
+      <div class="actions">
+        <a class="button primary" href={download}>
+          <Icon name="download" />
+          Download plonk
+        </a>
+        <a class="button glass" href={repo}>
+          <Icon name="github" />
+          Star on GitHub
+        </a>
+      </div>
+    </section>
+    <p class="fine">plonk {version} · MIT · Not affiliated with OpenAI.</p>
+  </footer>
+</Base>
+
+<style>
+  .hero {
+    padding-top: 7rem;
+  }
+
+  h1 {
+    margin-top: 0;
+    font-size: clamp(3.25rem, 9vw, 5.75rem);
+    line-height: 0.96;
+    letter-spacing: -0.055em;
+  }
+
+  .pitch {
+    max-width: 30rem;
+    margin-top: 1.25rem;
+    color: var(--muted);
+    font-size: 1.125rem;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+
+  .table {
+    margin-top: 2.5rem;
+    overflow-x: auto;
+    border-radius: 1rem;
+    box-shadow: 0 0 0 1px var(--hairline);
+  }
+
+  table {
+    width: 100%;
+    min-width: 48rem;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+  }
+
+  th,
+  td {
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid var(--hairline);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  thead th,
+  tbody th {
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  tbody th {
+    white-space: nowrap;
+  }
+
+  .us {
+    background: color-mix(in oklab, var(--accent) 10%, transparent);
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .faq {
+    max-width: 44rem;
+    margin-top: 2rem;
+  }
+
+  .faq {
+    interpolate-size: allow-keywords;
+  }
+
+  details {
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  details::details-content {
+    block-size: 0;
+    overflow: clip;
+    opacity: 0;
+    transition-property: block-size, opacity, content-visibility;
+    transition-duration: 0.35s, 0.25s, 0.35s;
+    transition-timing-function: var(--ease);
+    transition-behavior: allow-discrete;
+  }
+
+  details[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+
+  details p {
+    translate: 0 -4px;
+    transition: translate 0.35s var(--ease);
+  }
+
+  details[open] p {
+    translate: 0 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    details::details-content,
+    details p {
+      transition-duration: 0s;
+    }
+  }
+
+  summary {
+    padding: 1.1rem 0;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::after {
+    content: "+";
+    float: right;
+    color: var(--faint);
+    transition: rotate 0.3s var(--spring);
+  }
+
+  details[open] summary::after {
+    rotate: 45deg;
+  }
+
+  details p {
+    padding-bottom: 1.1rem;
+    color: var(--muted);
+  }
+
+  footer {
+    padding-top: 8rem;
+    padding-bottom: 3rem;
+  }
+
+  .get {
+    display: grid;
+    justify-items: start;
+    gap: 1.5rem;
+    padding: 3rem;
+    border-radius: 1.5rem;
+    background:
+      radial-gradient(90% 120% at 100% 100%, #1f7ae0 0%, transparent 60%),
+      radial-gradient(80% 100% at 0% 100%, #5b3fd1 0%, transparent 55%), #111322;
+    color: #fff;
+  }
+
+  .get img {
+    border-radius: 1rem;
+    outline: 1px solid oklch(1 0 0 / 0.1);
+    outline-offset: -1px;
+  }
+
+  .get h2 {
+    font-size: clamp(2.25rem, 6vw, 3.25rem);
+    line-height: 1.02;
+  }
+
+  .get .actions {
+    margin-top: 0;
+  }
+
+  .glass {
+    background: #ffffff1f;
+    color: #fff;
+    box-shadow: inset 0 1px 0 #ffffff26;
+  }
+
+  .fine {
+    margin-top: 2rem;
+    color: var(--faint);
+    font-size: 0.8125rem;
+  }
+</style>

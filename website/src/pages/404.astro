@@ -1,0 +1,434 @@
+---
+import Icon from "../components/Icon.astro";
+import Base from "../layouts/Base.astro";
+import { at, download, name } from "../data";
+---
+
+<Base title={`Lost, but not alone · ${name}`} description="This page plonked off. The notch would like a game of pong while you're here." hidden>
+  <main class="court" data-court>
+    <div class="notch paddle" data-bot>
+      <span class="eye" data-eye></span>
+      <span class="talk" data-talk aria-live="polite"></span>
+    </div>
+
+    <p class="score" aria-label="Score">
+      <span class="side"><b data-score-bot>0</b>{name}</span>
+      <span class="side"><b data-score-you>0</b>you</span>
+    </p>
+
+    <div class="words" data-words>
+      <p class="code" aria-hidden="true">404</p>
+      <h1>This page plonked off.</h1>
+      <p class="lead" data-lead>The link is broken, but the notch is bored. First to 5.</p>
+      <p class="how" data-how><kbd>space</kbd> or tap to serve · mouse, finger or <kbd>←</kbd> <kbd>→</kbd> to move</p>
+      <div class="actions">
+        <a class="button primary" href={at("")}><Icon name="inbox" />Take me home</a>
+        <a class="button" href={download}><Icon name="download" />Get {name}</a>
+      </div>
+    </div>
+
+    <span class="ball" data-ball aria-hidden="true"></span>
+    <span class="you" data-you aria-hidden="true"></span>
+  </main>
+</Base>
+
+<style>
+  .court {
+    interpolate-size: allow-keywords;
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+    background:
+      radial-gradient(60% 50% at 50% 100%, color-mix(in oklab, var(--accent) 12%, transparent), transparent 70%),
+      var(--ground);
+  }
+
+  .court::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 0;
+    left: 0;
+    border-top: 2px dashed var(--hairline);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s var(--ease);
+  }
+
+  .court.playing::after {
+    opacity: 1;
+  }
+
+  .paddle {
+    --ear: 10px;
+    --foot: 18px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: 150px;
+    height: 36px;
+    padding: 0 18px;
+    transition-property: height, --ear, --foot;
+    transition-duration: 0.45s;
+    transition-timing-function: var(--spring);
+    box-shadow: 0 12px 30px -10px #000c;
+    will-change: transform;
+  }
+
+  .paddle.smug {
+    --ear: 14px;
+    --foot: 22px;
+    height: 44px;
+  }
+
+  .eye {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--n-tint);
+    box-shadow: 0 0 10px var(--n-tint);
+    transition: scale 0.2s var(--spring);
+  }
+
+  .paddle.hit .eye {
+    scale: 1.8;
+  }
+
+  .talk {
+    overflow: hidden;
+    max-width: 0;
+    color: var(--n-ink);
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    opacity: 0;
+    transition-property: max-width, opacity;
+    transition-duration: 0.45s, 0.25s;
+    transition-timing-function: var(--spring), var(--swap);
+  }
+
+  .talking .talk {
+    max-width: 320px;
+    opacity: 1;
+  }
+
+  .score {
+    position: absolute;
+    top: 50%;
+    right: 2rem;
+    display: grid;
+    gap: 1.25rem;
+    margin: 0;
+    translate: 0 -50%;
+    color: var(--faint);
+    font-size: 0.75rem;
+    text-align: right;
+  }
+
+  .side {
+    display: grid;
+    justify-items: end;
+    gap: 0.125rem;
+  }
+
+  .side b {
+    color: var(--muted);
+    font: 600 2.5rem/1 var(--mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .side b.bump {
+    animation: bump 0.5s var(--spring);
+  }
+
+  .words {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 1;
+    display: grid;
+    justify-items: center;
+    width: min(34rem, 90vw);
+    text-align: center;
+    translate: -50% -50%;
+    transition: opacity 0.4s var(--ease);
+  }
+
+  .court.playing .words {
+    opacity: 0.18;
+    pointer-events: none;
+  }
+
+  .court.playing .actions,
+  .court.playing .how {
+    visibility: hidden;
+  }
+
+  .code {
+    margin: 0 0 -1.5rem;
+    color: var(--raised);
+    font-size: clamp(7rem, 22vw, 14rem);
+    font-weight: 700;
+    letter-spacing: -0.06em;
+    line-height: 1;
+  }
+
+  h1 {
+    position: relative;
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+  }
+
+  .lead {
+    margin-top: 0.75rem;
+    color: var(--muted);
+  }
+
+  .how {
+    margin-top: 1.25rem;
+    color: var(--muted);
+    font-size: 0.8125rem;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+
+  .ball {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    width: 14px;
+    height: 14px;
+    margin: -7px 0 0 -7px;
+    border-radius: 50%;
+    background: var(--ink);
+    box-shadow: 0 0 16px color-mix(in oklab, var(--ink) 50%, transparent);
+    opacity: 0;
+    will-change: transform;
+  }
+
+  .court.playing .ball {
+    opacity: 1;
+  }
+
+  .you {
+    position: absolute;
+    bottom: 28px;
+    left: 0;
+    z-index: 2;
+    width: 120px;
+    height: 12px;
+    margin-left: -60px;
+    border-radius: 6px;
+    background: var(--ink);
+    will-change: transform;
+  }
+
+  @keyframes bump {
+    40% {
+      scale: 1.5;
+      color: var(--ink);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .paddle,
+    .talk {
+      transition-duration: 0s;
+    }
+  }
+</style>
+
+<script>
+  import { plonk } from "../scripts/sound";
+
+  const court = document.querySelector<HTMLElement>("[data-court]")!;
+  const bot = court.querySelector<HTMLElement>("[data-bot]")!;
+  const talk = court.querySelector<HTMLElement>("[data-talk]")!;
+  const ball = court.querySelector<HTMLElement>("[data-ball]")!;
+  const you = court.querySelector<HTMLElement>("[data-you]")!;
+  const lead = court.querySelector<HTMLElement>("[data-lead]")!;
+  const tally = { bot: court.querySelector<HTMLElement>("[data-score-bot]")!, you: court.querySelector<HTMLElement>("[data-score-you]")! };
+
+  const lines = {
+    serve: ["Your serve. Take your time. I have all day.", "Ready when you are. I was born ready.", "Go on then."],
+    botScores: ["Too easy.", "I live up here. I see everything.", "Have you tried saying it out loud?", "That one was for the broken link.", "I'd let you win, but I'm not programmed to.", "Ctrl+Z won't save you."],
+    youScore: ["Lag. Definitely lag.", "I wasn't ready.", "Fine. One point.", "My eyes were on the screenshot.", "That bounce was illegal.", "Okay, that was good."],
+    botWins: ["Five. I'll take that as a compliment to my code.", "Good game. Now let me get you home."],
+    youWin: ["You beat a notch. Tell nobody.", "Fine. You win. The way home is below."],
+  };
+  const pick = (list: string[]) => list[Math.floor(Math.random() * list.length)];
+
+  const state = {
+    w: innerWidth,
+    h: innerHeight,
+    ball: { x: innerWidth / 2, y: innerHeight / 2, vx: 0, vy: 0 },
+    bot: innerWidth / 2,
+    you: innerWidth / 2,
+    keys: 0,
+    score: { bot: 0, you: 0 },
+    live: false,
+    over: false,
+    last: 0,
+    wobble: 0,
+  };
+  const speedCap = 15;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  let quiet = 0;
+  const say = (words: string, smug = false, linger = 2600) => {
+    talk.textContent = words;
+    bot.classList.add("talking");
+    bot.classList.toggle("smug", smug);
+    clearTimeout(quiet);
+    if (linger) quiet = window.setTimeout(() => bot.classList.remove("talking", "smug"), linger);
+  };
+
+  const botWidth = () => bot.getBoundingClientRect().width;
+  const botBottom = () => bot.getBoundingClientRect().height;
+
+  const serve = (toward: 1 | -1) => {
+    const b = state.ball;
+    b.x = state.w / 2;
+    b.y = state.h / 2;
+    const angle = (Math.random() * 0.6 - 0.3) * Math.PI;
+    const speed = Math.max(6, Math.min(9, state.h / 90));
+    b.vx = Math.sin(angle) * speed;
+    b.vy = Math.cos(angle) * speed * toward;
+    state.wobble = Math.random() * 60 - 30;
+  };
+
+  const start = () => {
+    if (state.live) return;
+    if (state.over) {
+      state.score = { bot: 0, you: 0 };
+      tally.bot.textContent = "0";
+      tally.you.textContent = "0";
+      state.over = false;
+    }
+    state.live = true;
+    court.classList.add("playing");
+    serve(Math.random() < 0.5 ? 1 : -1);
+    say(pick(lines.serve));
+  };
+
+  const finish = (winner: "bot" | "you") => {
+    state.live = false;
+    state.over = true;
+    court.classList.remove("playing");
+    lead.textContent = winner === "bot" ? pick(lines.botWins) : pick(lines.youWin);
+    say(winner === "bot" ? "GG. Again?" : "Rematch?", winner === "bot", 0);
+  };
+
+  const point = (winner: "bot" | "you") => {
+    state.score[winner] += 1;
+    const el = tally[winner];
+    el.textContent = String(state.score[winner]);
+    el.classList.remove("bump");
+    void el.offsetWidth;
+    el.classList.add("bump");
+    plonk(winner === "bot" ? 330 : 660, 0.2);
+    if (state.score[winner] >= 5) return finish(winner);
+    say(pick(winner === "bot" ? lines.botScores : lines.youScore), winner === "bot");
+    state.ball.vx = 0;
+    state.ball.vy = 0;
+    state.ball.y = -100;
+    setTimeout(() => state.live && serve(winner === "bot" ? 1 : -1), 900);
+  };
+
+  const bounce = (offset: number, down: boolean) => {
+    const b = state.ball;
+    const speed = Math.min(speedCap, Math.hypot(b.vx, b.vy) * 1.05);
+    const angle = Math.max(-1, Math.min(1, offset)) * 1.05;
+    b.vx = Math.sin(angle) * speed;
+    b.vy = Math.cos(angle) * speed * (down ? 1 : -1);
+  };
+
+  const step = (now: number) => {
+    const dt = Math.min(2.5, (now - (state.last || now)) / 16.67);
+    state.last = now;
+    const { w, h } = state;
+    const b = state.ball;
+    const youWidth = 120;
+    const youTop = h - 28 - 12;
+
+    if (state.keys) state.you += state.keys * 11 * dt;
+    state.you = Math.max(youWidth / 2, Math.min(w - youWidth / 2, state.you));
+
+    const half = botWidth() / 2;
+    const target = b.vy < 0 ? b.x + state.wobble : w / 2;
+    const reach = (calm ? 4 : 5.4 + state.score.you * 0.5) * dt;
+    state.bot += Math.max(-reach, Math.min(reach, target - state.bot));
+    state.bot = Math.max(half + 12, Math.min(w - half - 12, state.bot));
+
+    if (state.live && (b.vx || b.vy)) {
+      b.x += b.vx * dt;
+      b.y += b.vy * dt;
+      if (b.x < 7 || b.x > w - 7) {
+        b.vx *= -1;
+        b.x = Math.max(7, Math.min(w - 7, b.x));
+      }
+      const top = botBottom();
+      if (b.vy < 0 && b.y - 7 <= top && b.y > top - 20 && Math.abs(b.x - state.bot) <= half + 7) {
+        b.y = top + 7;
+        bounce((b.x - state.bot) / half, true);
+        state.wobble = Math.random() * 80 - 40;
+        bot.classList.add("hit");
+        setTimeout(() => bot.classList.remove("hit"), 160);
+        plonk(880, 0.12);
+      }
+      if (b.vy > 0 && b.y + 7 >= youTop && b.y < youTop + 16 && Math.abs(b.x - state.you) <= youWidth / 2 + 7) {
+        b.y = youTop - 7;
+        bounce((b.x - state.you) / (youWidth / 2), false);
+        plonk(587, 0.12);
+      }
+      if (b.y < -20) point("you");
+      else if (b.y > h + 20) point("bot");
+    }
+
+    bot.style.transform = `translateX(${state.bot - botWidth() / 2}px)`;
+    you.style.transform = `translateX(${state.you}px)`;
+    ball.style.transform = `translate(${b.x}px, ${b.y}px)`;
+    requestAnimationFrame(step);
+  };
+
+  court.addEventListener("pointermove", (event) => (state.you = event.clientX));
+  court.addEventListener("pointerdown", (event) => {
+    if ((event.target as HTMLElement).closest("a")) return;
+    state.you = event.clientX;
+    start();
+  });
+  addEventListener("keydown", (event) => {
+    if (event.key === " " || event.key === "Enter") {
+      if ((document.activeElement as HTMLElement)?.closest("a")) return;
+      event.preventDefault();
+      start();
+    }
+    if (event.key === "ArrowLeft" || event.key === "a") state.keys = -1;
+    if (event.key === "ArrowRight" || event.key === "d") state.keys = 1;
+  });
+  addEventListener("keyup", (event) => {
+    if (["ArrowLeft", "ArrowRight", "a", "d"].includes(event.key)) state.keys = 0;
+  });
+  addEventListener("resize", () => {
+    state.w = innerWidth;
+    state.h = innerHeight;
+  });
+  document.addEventListener("visibilitychange", () => (state.last = 0));
+
+  setTimeout(() => say("Oh, a visitor. Fancy a game?", false, 0), 700);
+  requestAnimationFrame(step);
+</script>

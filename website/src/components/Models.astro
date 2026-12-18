@@ -1,0 +1,153 @@
+---
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { dirname, join } from "node:path";
+import { at, models } from "../data";
+
+const icons = join(
+  dirname(
+    createRequire(import.meta.url).resolve(
+      "@lobehub/icons-static-svg/package.json",
+    ),
+  ),
+  "icons",
+);
+
+const svg = (slug: string) =>
+  readFileSync(join(icons, `${slug}.svg`), "utf8")
+    .replace(/<title>.*?<\/title>/, "")
+    .replace(/ (?:height|width|style)="[^"]*"/g, "")
+    .replace("<svg", '<svg aria-hidden="true" class="logo"');
+
+const marks = models.map((model) => ({
+  ...model,
+  art: model.icon.startsWith("/") ? null : svg(model.icon),
+}));
+---
+
+<ul class="models">
+  {marks.map((model) => (
+    <li>
+      <a
+        class:list={["chip", "press", model.kind]}
+        href={model.url}
+        target="_blank"
+        rel="noopener"
+      >
+        {model.art ? (
+          <Fragment set:html={model.art} />
+        ) : (
+          <img
+            class="logo"
+            src={at(model.icon)}
+            alt=""
+            width="16"
+            height="16"
+          />
+        )}
+        {model.name}
+      </a>
+    </li>
+  ))}
+</ul>
+
+<p class="key">
+  <span class="plan">Harness</span>
+  <span class="local">Local Model</span>
+</p>
+
+<style>
+  .models {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .chip {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 2.25rem;
+    padding: 0 0.9rem 0 0.6rem;
+    border-radius: 2rem;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.875rem;
+    text-decoration: none;
+    box-shadow: 0 0 0 1px var(--hairline);
+    transition-property: translate, background-color, box-shadow, scale;
+    transition-duration: 0.15s;
+  }
+
+  .chip:hover {
+    translate: 0 -2px;
+    background: var(--raised);
+  }
+
+  .chip.plan {
+    --tone: var(--accent);
+  }
+
+  .chip.local {
+    --tone: var(--good);
+  }
+
+  .chip:is(.plan, .local) {
+    background: color-mix(in oklab, var(--tone) 14%, var(--surface));
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--tone) 45%, transparent);
+  }
+
+  .key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin-top: 1.25rem;
+    color: var(--muted);
+    font-size: 0.8125rem;
+  }
+
+  .key span {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  .key span::before {
+    content: "";
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 50%;
+    background: color-mix(in oklab, var(--tone) 30%, var(--surface));
+    box-shadow: 0 0 0 1px var(--tone);
+    translate: 0 calc((0.625rem - 1cap) / 2);
+  }
+
+  .key .plan {
+    --tone: var(--accent);
+  }
+
+  .key .local {
+    --tone: var(--good);
+  }
+
+  .chip :global(.logo) {
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+  }
+
+  img.logo {
+    border-radius: 0.25rem;
+    outline: 1px solid oklch(1 0 0 / 0.1);
+    outline-offset: -1px;
+  }
+
+  @media (prefers-color-scheme: light) {
+    img.logo {
+      outline-color: oklch(0 0 0 / 0.1);
+    }
+  }
+</style>

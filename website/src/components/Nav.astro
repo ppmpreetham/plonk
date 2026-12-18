@@ -1,0 +1,252 @@
+---
+import { siGithub } from "simple-icons";
+import { download, repo } from "../data";
+import Icon from "./Icon.astro";
+
+const links = [
+  ["Demo", "#top"],
+  ["Talk", "#talk"],
+  ["Hands", "#hands"],
+  ["Models", "#models"],
+  ["Looks", "#looks"],
+  ["Safety", "#safety"],
+];
+---
+
+<header class="bar">
+  <nav class="notch" aria-label="Primary" data-nav>
+    <button class="brand press" data-brand aria-label="plonk">
+      <span class="dot"></span>
+    </button>
+    <div class="fold">
+      <div class="links">
+        {links.map(([label, href]) => <a class="press" href={href}>{label}</a>)}
+      </div>
+    </div>
+    <a class="round press" href={repo} target="_blank" rel="noopener" aria-label="Source on GitHub">
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d={siGithub.path} /></svg>
+    </a>
+    <a class="get press" href={download} aria-label="Download">
+      <Icon name="download" />
+      <span class="fold"><span class="label">Download</span></span>
+    </a>
+  </nav>
+</header>
+
+<style>
+  .bar {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 40;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  nav {
+    --ear: 10px;
+    --foot: 18px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 38px;
+    padding: 0 6px 0 6px;
+    pointer-events: auto;
+    transition-property: padding, height, --foot;
+    transition-duration: 0.5s;
+    transition-timing-function: var(--spring);
+  }
+
+  nav:hover,
+  nav:focus-within {
+    --foot: 22px;
+    height: 48px;
+    padding: 0 9px 0 9px;
+  }
+
+  .fold {
+    display: grid;
+    grid-template-columns: 0fr;
+    opacity: 0;
+    filter: blur(4px);
+    transition-property: grid-template-columns, opacity, filter;
+    transition-duration: 0.5s, 0.3s, 0.3s;
+    transition-timing-function: var(--spring), var(--swap), var(--swap);
+  }
+
+  .fold > * {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  nav:hover .fold,
+  nav:focus-within .fold {
+    grid-template-columns: 1fr;
+    opacity: 1;
+    filter: blur(0);
+  }
+
+  .brand {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--n-accent);
+    box-shadow: 0 0 12px var(--n-accent);
+    transition: scale 0.3s var(--spring);
+  }
+
+  .brand.bop .dot {
+    animation: bop 0.5s var(--spring);
+  }
+
+  .links {
+    display: flex;
+    white-space: nowrap;
+  }
+
+  .links a {
+    display: flex;
+    align-items: center;
+    height: 30px;
+    padding: 0 10px;
+    border-radius: 15px;
+    color: color-mix(in oklab, var(--n-ink) 62%, transparent);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .links a:hover {
+    background: color-mix(in oklab, var(--n-ink) 10%, transparent);
+    color: var(--n-ink);
+  }
+
+  .round {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    color: color-mix(in oklab, var(--n-ink) 70%, transparent);
+  }
+
+  .round:hover {
+    background: color-mix(in oklab, var(--n-ink) 10%, transparent);
+    color: var(--n-ink);
+  }
+
+  .round::after,
+  .get::after,
+  .brand::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+  }
+
+  .mark {
+    width: 15px;
+    height: 15px;
+    fill: currentColor;
+  }
+
+  .get {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    height: 28px;
+    padding: 0 7px;
+    border-radius: 14px;
+    transition-property: gap, padding;
+    transition-duration: 0.5s;
+    transition-timing-function: var(--spring);
+    background: var(--n-solid);
+    color: var(--n-label);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .get .icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  .label {
+    display: block;
+    white-space: nowrap;
+  }
+
+  nav:hover .get,
+  nav:focus-within .get {
+    gap: 6px;
+    padding-right: 12px;
+  }
+
+  :global(html.rainbow) {
+    animation: hue 4s linear infinite;
+  }
+
+  @keyframes bop {
+    40% {
+      scale: 1.9;
+    }
+  }
+
+  @keyframes hue {
+    to {
+      filter: hue-rotate(360deg);
+    }
+  }
+
+  @media (max-width: 46rem) {
+    .links {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { plonk } from "../scripts/sound";
+
+  const brand = document.querySelector<HTMLButtonElement>("[data-brand]");
+  let taps = 0;
+  let reset = 0;
+
+  brand?.addEventListener("click", () => {
+    brand.classList.remove("bop");
+    void brand.offsetWidth;
+    brand.classList.add("bop");
+    taps += 1;
+    clearTimeout(reset);
+    reset = window.setTimeout(() => (taps = 0), 1200);
+    if (taps >= 5) {
+      taps = 0;
+      plonk();
+    }
+  });
+
+  const code = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
+  let at = 0;
+  addEventListener("keydown", (event) => {
+    at = event.key.toLowerCase() === code[at].toLowerCase() ? at + 1 : event.key === code[0] ? 1 : 0;
+    if (at === code.length) {
+      at = 0;
+      document.documentElement.classList.toggle("rainbow");
+    }
+  });
+</script>

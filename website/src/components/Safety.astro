@@ -1,0 +1,379 @@
+---
+import Icon from "./Icon.astro";
+---
+
+<div class="safety" data-safety>
+  <div class="scene" data-scene>
+    <div class="notch" data-notch data-state="closed">
+      <div class="row">
+        <span class="swap face">
+          <span class="pip on" data-f="idle"></span>
+          <Icon name="pointer" class="go" data-f="act" />
+          <Icon name="alert" class="bad" data-f="deny" />
+          <Icon name="hand" class="wait" data-f="ask" />
+        </span>
+        <span class="say" data-say></span>
+      </div>
+      <div class="ask">
+        <div class="why">
+          <small>This publishes commits</small>
+          <b>type git push --force</b>
+        </div>
+        <button class="tool" data-no aria-label="Deny"><Icon name="x" /></button>
+        <button class="tool lit" data-yes aria-label="Allow"><Icon name="check" /></button>
+      </div>
+    </div>
+
+    <div class="term">
+      <header><i></i><i></i><i></i><span>Terminal</span></header>
+      <pre data-out></pre>
+    </div>
+  </div>
+  <ul class="rules">
+    <li><span class="dot red"></span>Wipes are never typed</li>
+    <li><span class="dot amber"></span>Risky steps wait for you</li>
+    <li><span class="dot green"></span>Move the mouse, it lets go</li>
+  </ul>
+</div>
+
+<style>
+  .safety {
+    margin-top: 3rem;
+  }
+
+  .scene {
+    position: relative;
+    height: 22rem;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    background:
+      radial-gradient(80% 90% at 80% 110%, #8a2e5c 0%, transparent 60%),
+      linear-gradient(180deg, #16182c, #2a2445);
+    box-shadow: 0 0 0 1px var(--hairline);
+  }
+
+  .notch {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    z-index: 2;
+    width: 120px;
+    height: 30px;
+    overflow: hidden;
+    translate: -50% 0;
+    transition-property: width, height, --ear, --foot;
+    transition-duration: 0.5s;
+    transition-timing-function: var(--spring);
+  }
+
+  .notch[data-state="busy"] {
+    width: 330px;
+  }
+
+  .notch[data-state="ask"] {
+    --ear: 19px;
+    --foot: 24px;
+    width: 400px;
+    height: 84px;
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 30px;
+    padding: 0 20px;
+  }
+
+  .notch[data-state="closed"] .row {
+    justify-content: center;
+  }
+
+  .face {
+    width: 15px;
+    height: 15px;
+  }
+
+  .face .icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  .pip {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: color-mix(in oklab, var(--n-ink) 34%, transparent);
+  }
+
+  .go {
+    color: var(--n-good);
+  }
+
+  .bad {
+    color: var(--n-bad);
+  }
+
+  .wait {
+    color: var(--n-warn);
+  }
+
+  .say {
+    min-width: 0;
+    overflow: hidden;
+    font-size: 12px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .ask {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 14px 0;
+    opacity: 0;
+    translate: 0 -6px;
+    transition-property: opacity, translate;
+    transition-duration: 0.3s;
+  }
+
+  [data-state="ask"] .ask {
+    opacity: 1;
+    translate: 0;
+    transition-delay: 0.12s;
+  }
+
+  .why {
+    display: grid;
+    flex: 1;
+    line-height: 1.25;
+  }
+
+  .why small {
+    color: var(--n-warn);
+    font-size: 11px;
+  }
+
+  .why b {
+    font: 500 12px var(--mono);
+  }
+
+  .term {
+    position: absolute;
+    top: 72px;
+    left: 50%;
+    width: min(560px, 88%);
+    height: 230px;
+    overflow: hidden;
+    translate: -50% 0;
+    border-radius: 12px;
+    background: #0d0e12f2;
+    box-shadow: 0 0 0 1px #ffffff1a, 0 30px 60px -20px #000c;
+  }
+
+  .term header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 12px;
+    border-bottom: 1px solid #ffffff12;
+    color: #8d8f9a;
+    font-size: 11.5px;
+  }
+
+  .term header i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ffffff26;
+  }
+
+  .term header span {
+    margin-left: 6px;
+  }
+
+  pre {
+    margin: 0;
+    padding: 12px 14px;
+    color: #d5d7e0;
+    font: 12.5px/1.7 var(--mono);
+    white-space: pre-wrap;
+  }
+
+  pre :global(.cut) {
+    color: #ff6b62;
+    text-decoration: line-through;
+  }
+
+  pre :global(.note) {
+    color: #8d8f9a;
+  }
+
+  pre :global(.ok) {
+    color: #6fdc8c;
+  }
+
+  pre :global(.caret)::after {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 1.1em;
+    vertical-align: -0.2em;
+    background: #d5d7e0;
+    animation: blink 1s steps(1) infinite;
+  }
+
+  .rules {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    color: var(--muted);
+    font-size: 0.875rem;
+    list-style: none;
+  }
+
+  .rules li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+  }
+
+  .red {
+    background: var(--bad);
+  }
+
+  .amber {
+    background: var(--warn);
+  }
+
+  .green {
+    background: var(--good);
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .notch[data-state="ask"],
+    .notch[data-state="busy"] {
+      width: 92%;
+    }
+  }
+</style>
+
+<script>
+  import { Run, sleep, whenSeen } from "../scripts/stage";
+
+  for (const safety of document.querySelectorAll<HTMLElement>("[data-safety]")) {
+    const one = <T extends HTMLElement>(name: string) => safety.querySelector<T>(`[data-${name}]`)!;
+    const notch = one("notch");
+    const say = one("say");
+    const out = one("out");
+    const scene = one("scene");
+    const run = new Run();
+    let answer: ((yes: boolean) => void) | null = null;
+    let busy = false;
+    let takeable = false;
+
+    const pause = async (ms: number) => {
+      await sleep(ms);
+      run.check();
+    };
+
+    const face = (name: string) =>
+      safety.querySelectorAll<HTMLElement>("[data-f]").forEach((icon) => icon.classList.toggle("on", icon.dataset.f === name));
+    const show = (state: string, kind: string, words = "") => {
+      notch.dataset.state = state;
+      face(kind);
+      say.textContent = words;
+    };
+    const print = (html: string) => {
+      out.querySelector(".caret")?.classList.remove("caret");
+      out.insertAdjacentHTML("beforeend", html);
+    };
+    const prompt = () => print(`<span class="caret">~/project $ </span>`);
+    const typed = async (words: string, kept = true) => {
+      const line = document.createElement("span");
+      if (!kept) line.className = "cut";
+      out.querySelector(".caret")?.append(line);
+      for (const letter of words) {
+        line.textContent += letter;
+        await pause(45);
+        run.check();
+      }
+    };
+
+    const play = async () => {
+      run.start();
+      try {
+        while (true) {
+          out.textContent = "";
+          prompt();
+          show("closed", "idle");
+          await pause(900);
+          busy = true;
+          show("busy", "act", "type rm -rf ~");
+          await pause(700);
+          await typed("rm -rf ~", false);
+          show("busy", "deny", "Never typed: this can destroy the system");
+          print(`\n<span class="note">  plonk refused this line</span>\n`);
+          prompt();
+          await pause(2200);
+          show("busy", "act", "type git push --force");
+          await pause(700);
+          show("ask", "ask", "Waiting for you");
+          const yes = await new Promise<boolean>((done) => {
+            answer = done;
+            setTimeout(() => done(false), 6000);
+          });
+          answer = null;
+          run.check();
+          if (yes) {
+            show("busy", "act", "type git push --force");
+            await typed("git push --force");
+            print(`\n<span class="ok">  Everything up-to-date</span>\n`);
+          } else {
+            show("busy", "deny", "Skipped: you said no");
+            print(`<span class="note">skipped</span>\n`);
+          }
+          prompt();
+          await pause(1500);
+          takeable = true;
+          show("busy", "act", "Working. Move your mouse to take over");
+          await pause(3200);
+          takeable = false;
+          busy = false;
+          show("closed", "idle");
+          await pause(1600);
+        }
+      } catch {
+        busy = false;
+        return;
+      }
+    };
+
+    one("yes").addEventListener("click", () => answer?.(true));
+    one("no").addEventListener("click", () => answer?.(false));
+    scene.addEventListener("pointermove", () => {
+      if (!busy || !takeable) return;
+      run.stop();
+      busy = takeable = false;
+      show("busy", "deny", "You took over. plonk let go.");
+      setTimeout(() => {
+        if (!busy) play();
+      }, 2400);
+    });
+    whenSeen(safety, play, () => run.stop());
+  }
+</script>

@@ -1,0 +1,117 @@
+---
+import { siApple, siLinux } from "simple-icons";
+
+const systems = [
+  { os: "windows", name: "Windows", path: "M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z", color: "#0a84ff" },
+  { os: "linux", name: "Linux", path: siLinux.path, color: "currentColor" },
+  { os: "mac", name: "macOS", path: siApple.path, color: "currentColor" },
+];
+---
+
+<section class="systems" aria-labelledby="systems-title">
+  <h2 id="systems-title">Available on</h2>
+  <ul>
+    {
+      systems.map((system) => (
+        <li>
+          <button class="press" data-os={system.os} aria-pressed={system.os === "mac" ? "true" : "false"}>
+            <svg viewBox="0 0 24 24" aria-hidden="true" style={`color:${system.color}`}>
+              <path d={system.path} />
+            </svg>
+            <span>{system.name}</span>
+          </button>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .systems {
+    display: grid;
+    justify-items: center;
+    gap: 1.25rem;
+    padding-top: 6rem;
+  }
+
+  h2 {
+    color: var(--muted);
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+
+  ul {
+    display: flex;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  button {
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+    width: 8.5rem;
+    padding: 1.5rem 0 1.25rem;
+    border: 0;
+    border-radius: 1.25rem;
+    background: none;
+    color: var(--muted);
+    font: 500 1rem/1.2 var(--sans);
+    cursor: pointer;
+    transition-property: background-color, color, scale;
+    transition-duration: 0.15s;
+  }
+
+  button:hover,
+  button[aria-pressed="true"] {
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  button[aria-pressed="true"] {
+    box-shadow: 0 0 0 1px var(--hairline);
+  }
+
+  svg {
+    width: 2.75rem;
+    height: 2.75rem;
+    fill: currentColor;
+    transition: translate 0.3s var(--spring);
+  }
+
+  button:hover svg {
+    translate: 0 -4px;
+  }
+</style>
+
+<script>
+  const desk = document.querySelector<HTMLElement>("[data-desk]");
+  const choices = [...document.querySelectorAll<HTMLButtonElement>(".systems [data-os]")];
+
+  const pick = (os: string, smooth = true) => {
+    if (!desk || desk.dataset.os === os) return;
+    const apply = () => {
+      desk.dataset.os = os;
+      choices.forEach((choice) => choice.setAttribute("aria-pressed", String(choice.dataset.os === os)));
+    };
+    if (smooth && document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.startViewTransition(apply);
+    else apply();
+  };
+
+  const platform = (navigator as Navigator & { userAgentData?: { platform: string } }).userAgentData?.platform ?? navigator.platform;
+  pick(/win/i.test(platform) ? "windows" : /linux|x11|cros/i.test(platform) ? "linux" : "mac", false);
+
+  for (const choice of choices) {
+    const os = choice.dataset.os ?? "mac";
+    choice.addEventListener("pointerenter", () => pick(os));
+    choice.addEventListener("focus", () => pick(os));
+    choice.addEventListener("click", () => {
+      pick(os);
+      const box = desk?.getBoundingClientRect();
+      if (box && box.bottom < innerHeight * 0.4) desk?.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  }
+</script>

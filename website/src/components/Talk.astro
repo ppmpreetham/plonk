@@ -1,0 +1,456 @@
+---
+import Icon from "./Icon.astro";
+---
+
+<div class="talk">
+  <div class="tile" data-hold>
+    <div class="scene">
+      <div class="notch mini" data-mini>
+        <span class="swap face">
+          <span class="pip on" data-f="idle"></span>
+          <Icon name="mic" class="mic" data-f="hear" />
+          <Icon name="eye" class="go" data-f="look" />
+        </span>
+        <span class="line" data-line></span>
+        <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
+      <button class="keys press" data-keys aria-label="Hold to talk">
+        <kbd>ctrl</kbd><kbd class="space">space</kbd>
+      </button>
+    </div>
+    <h3>Hold to talk</h3>
+    <p>Hold the keys, speak, let go. Try it.</p>
+  </div>
+
+  <div class="tile" data-open>
+    <div class="scene">
+      <div class="notch mini" data-mini>
+        <span class="swap face">
+          <span class="pip on" data-f="idle"></span>
+          <Icon name="mic" class="mic" data-f="hear" />
+          <Icon name="pointer" class="go" data-f="act" />
+        </span>
+        <span class="line" data-line></span>
+        <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
+      <ul class="log" data-log></ul>
+    </div>
+    <h3>Keep listening</h3>
+    <p>Talk freely. Say "stop listening" to end.</p>
+  </div>
+
+  <div class="tile" data-words>
+    <div class="scene">
+      <p class="heard">
+        <span>open</span>
+        <span class="fix"><s data-wrong>gee pee you eye</s><b data-right>GPUI</b></span>
+        <span>docs</span>
+      </p>
+      <p class="rule"><code>gee pee you eye = GPUI</code></p>
+    </div>
+    <h3>Your words</h3>
+    <p>Names and terms, spelled your way.</p>
+  </div>
+</div>
+
+<p class="local"><span class="led"></span>Speech becomes text on your computer. The smallest model is 14&nbsp;MB.</p>
+
+<style>
+  .talk {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+
+  .tile {
+    padding: 0.5rem 0.5rem 1.25rem;
+    border-radius: 1.25rem;
+    background: var(--surface);
+    box-shadow: 0 0 0 1px var(--hairline);
+  }
+
+  .tile h3 {
+    margin: 1.1rem 0.75rem 0;
+    font-size: 1rem;
+    letter-spacing: -0.02em;
+  }
+
+  .tile > p {
+    margin: 0.25rem 0.75rem 0;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+
+  .scene {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 13rem;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background:
+      radial-gradient(90% 90% at 20% 110%, #4b32a8 0%, transparent 60%),
+      linear-gradient(180deg, #171a30, #262b58);
+  }
+
+  .mini {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 96px;
+    height: 26px;
+    padding: 0 14px;
+    translate: -50% 0;
+    font-size: 11.5px;
+    transition-property: width, height;
+    transition-duration: 0.45s;
+    transition-timing-function: var(--spring);
+  }
+
+  .mini.wide {
+    justify-content: flex-start;
+    width: 230px;
+    height: 30px;
+  }
+
+  .face {
+    width: 14px;
+    height: 14px;
+  }
+
+  .face .icon {
+    width: 13px;
+    height: 13px;
+  }
+
+  .pip {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: color-mix(in oklab, var(--n-ink) 34%, transparent);
+  }
+
+  .mic {
+    color: var(--n-tint);
+  }
+
+  .go {
+    color: var(--n-good);
+  }
+
+  .line {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .mini .meter {
+    display: none;
+    height: 12px;
+  }
+
+  .mini.hear .meter {
+    display: flex;
+  }
+
+  .line :global(span) {
+    animation: focus 0.3s var(--ease);
+  }
+
+  .keys {
+    display: flex;
+    gap: 6px;
+    padding: 10px;
+    border: 0;
+    border-radius: 14px;
+    background: none;
+    cursor: pointer;
+    touch-action: none;
+  }
+
+  .keys kbd {
+    min-width: 46px;
+    padding: 8px 10px;
+    border-radius: 9px;
+    background: #2a2d3a;
+    color: #e8e8ee;
+    box-shadow: inset 0 -3px 0 #0006, 0 0 0 1px #ffffff1a;
+    font-size: 12px;
+    transition-property: translate, box-shadow, background-color;
+    transition-duration: 0.08s;
+  }
+
+  .keys kbd.space {
+    min-width: 120px;
+  }
+
+  .keys.down kbd {
+    translate: 0 2px;
+    background: #34384a;
+    box-shadow: inset 0 -1px 0 #0006, 0 0 0 1px #ffffff26;
+  }
+
+  .log {
+    display: grid;
+    gap: 6px;
+    width: 80%;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .log :global(li) {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: #ffffff0f;
+    color: #e8e8ee;
+    font-size: 12px;
+    animation: rise 0.35s var(--ease);
+  }
+
+  .log :global(code) {
+    color: #b3b7ce;
+    font-size: 10.5px;
+  }
+
+  .heard {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    color: #f2f2f6;
+    font-size: 1.15rem;
+    font-weight: 500;
+  }
+
+  .fix {
+    display: inline-grid;
+    justify-items: center;
+  }
+
+  .fix > * {
+    grid-area: 1 / 1;
+    transition-property: opacity, filter, translate;
+    transition-duration: 0.35s;
+    transition-timing-function: var(--swap);
+  }
+
+  .fix s {
+    color: #ff9d94;
+    text-decoration-thickness: 2px;
+  }
+
+  .fix b {
+    color: #7cc4ff;
+    font-weight: 600;
+    opacity: 0;
+    filter: blur(4px);
+    translate: 0 4px;
+  }
+
+  .fixed .fix s {
+    opacity: 0;
+    filter: blur(4px);
+    translate: 0 -4px;
+  }
+
+  .fixed .fix b {
+    opacity: 1;
+    filter: blur(0);
+    translate: 0;
+  }
+
+  .rule {
+    position: absolute;
+    bottom: 14px;
+    color: #b3b7ce;
+  }
+
+  .local {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 1.25rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+
+  .led {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--good);
+    box-shadow: 0 0 10px var(--good);
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 6px;
+    }
+  }
+
+  @keyframes focus {
+    from {
+      opacity: 0.2;
+      filter: blur(3px);
+    }
+  }
+</style>
+
+<script>
+  import { Run, sleep, whenSeen } from "../scripts/stage";
+
+  const setFace = (tile: Element, name: string) =>
+    tile.querySelectorAll<Element>("[data-f]").forEach((icon) => icon.classList.toggle("on", (icon as HTMLElement).dataset.f === name));
+
+  const stream = async (line: Element, words: string, run: Run) => {
+    line.textContent = "";
+    for (const word of words.split(" ")) {
+      await sleep(190);
+      run.check();
+      const piece = document.createElement("span");
+      piece.textContent = (line.textContent ? " " : "") + word;
+      line.append(piece);
+    }
+  };
+
+  const hold = document.querySelector<HTMLElement>("[data-hold]");
+  if (hold) {
+    const mini = hold.querySelector<HTMLElement>("[data-mini]")!;
+    const line = hold.querySelector<HTMLElement>("[data-line]")!;
+    const keys = hold.querySelector<HTMLElement>("[data-keys]")!;
+    const run = new Run();
+    const phrases = ["open my calendar", "find flights to Lisbon", "mute this tab", "reply thanks to Sam"];
+    let turn = 0;
+    let looping = false;
+
+    const press = async () => {
+      run.start();
+      keys.classList.add("down");
+      mini.classList.add("wide", "hear");
+      setFace(hold, "hear");
+      try {
+        await stream(line, phrases[turn % phrases.length], run);
+      } catch {
+        return;
+      }
+    };
+    const release = async () => {
+      if (!keys.classList.contains("down")) return;
+      keys.classList.remove("down");
+      mini.classList.remove("hear");
+      setFace(hold, "look");
+      line.textContent = "Looking at the screen";
+      turn += 1;
+      await sleep(1300);
+      if (!keys.classList.contains("down")) {
+        mini.classList.remove("wide");
+        setFace(hold, "idle");
+        line.textContent = "";
+      }
+    };
+
+    keys.addEventListener("pointerdown", (event) => {
+      looping = false;
+      keys.setPointerCapture(event.pointerId);
+      press();
+    });
+    keys.addEventListener("pointerup", release);
+    keys.addEventListener("pointercancel", release);
+    keys.addEventListener("keydown", (event) => {
+      if ((event.key === " " || event.key === "Enter") && !event.repeat) {
+        event.preventDefault();
+        looping = false;
+        press();
+      }
+    });
+    keys.addEventListener("keyup", release);
+
+    const demo = async () => {
+      looping = true;
+      while (looping) {
+        await sleep(1200);
+        if (!looping) break;
+        press();
+        await sleep(2400);
+        if (!looping) break;
+        await release();
+        await sleep(1600);
+      }
+    };
+    whenSeen(hold, () => !looping && demo(), () => (looping = false));
+  }
+
+  const open = document.querySelector<HTMLElement>("[data-open]");
+  if (open) {
+    const mini = open.querySelector<HTMLElement>("[data-mini]")!;
+    const line = open.querySelector<HTMLElement>("[data-line]")!;
+    const log = open.querySelector<HTMLElement>("[data-log]")!;
+    const run = new Run();
+    const turns: [string, string][] = [
+      ["scroll down", "scroll 500 500 5"],
+      ["next tab", "key ctrl+tab"],
+      ["make it bigger", "zoom 500 500 2"],
+    ];
+
+    const play = async () => {
+      run.start();
+      try {
+        while (true) {
+          log.textContent = "";
+          mini.classList.add("wide", "hear");
+          setFace(open, "hear");
+          for (const [spoken, step] of turns) {
+            await stream(line, spoken, run);
+            await sleep(500);
+            setFace(open, "act");
+            mini.classList.remove("hear");
+            line.textContent = step;
+            const item = document.createElement("li");
+            item.innerHTML = `<span>${spoken}</span><code>${step}</code>`;
+            log.append(item);
+            await sleep(900);
+            run.check();
+            setFace(open, "hear");
+            mini.classList.add("hear");
+            line.textContent = "";
+          }
+          await stream(line, "stop listening", run);
+          await sleep(700);
+          mini.classList.remove("wide", "hear");
+          setFace(open, "idle");
+          line.textContent = "";
+          await sleep(2200);
+          run.check();
+        }
+      } catch {
+        return;
+      }
+    };
+    whenSeen(open, play, () => run.stop());
+  }
+
+  const words = document.querySelector<HTMLElement>("[data-words]");
+  if (words) {
+    let timer = 0;
+    whenSeen(
+      words,
+      () => {
+        clearInterval(timer);
+        timer = window.setInterval(() => words.classList.toggle("fixed"), 1800);
+      },
+      () => clearInterval(timer),
+    );
+  }
+</script>

@@ -1,0 +1,2112 @@
+---
+import Icon from "./Icon.astro";
+
+const ideas = [
+  "email Sam that I'm running 10 minutes late",
+  "email Priya saying the deck looks great",
+];
+---
+
+<figure class="stage" data-hero>
+  <div class="desk" data-desk data-os="mac">
+    <div class="menubar">
+      <span class="activities">Activities</span>
+      <b>Mail</b>
+      <span>File</span>
+      <span>Edit</span>
+      <span>View</span>
+      <span>Message</span>
+      <button class="clock press" data-clock title="Click me">
+        9:41
+      </button>
+    </div>
+
+    <div class="notch" data-notch data-state="closed">
+      <button class="status" data-status aria-label="Open plonk">
+        <span class="swap face">
+          <span class="pip on" data-face="idle"></span>
+          <Icon name="mic" class="mic" data-face="hear" />
+          <Icon name="eye" class="go" data-face="look" />
+          <Icon name="sparkles" class="go" data-face="think" />
+          <Icon name="pointer" class="go" data-face="act" />
+          <Icon name="hand" class="wait" data-face="confirm" />
+        </span>
+        <span class="headline" data-headline></span>
+        <span class="meter" aria-hidden="true">
+          <i></i>
+          <i></i>
+          <i></i>
+          <i></i>
+          <i></i>
+        </span>
+        <span class="stop tool" data-stop role="button" aria-label="Stop">
+          <Icon name="square" />
+        </span>
+      </button>
+
+      <div class="body">
+        <p class="said" data-said></p>
+        <form class="ask" data-ask>
+          <input
+            data-input
+            placeholder="Ask anything"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Ask plonk"
+          />
+        </form>
+        <div class="feed" data-feed>
+          <p class="hint">
+            <Icon name="mic" />
+            Hold ctrl+space, or type.
+          </p>
+          <p class="answer" data-answer></p>
+        </div>
+        <div class="confirm">
+          <div class="ask-why">
+            <small data-why>This sends an email</small>
+            <b data-what>click Send</b>
+          </div>
+          <button class="tool" data-deny aria-label="Deny">
+            <Icon name="x" />
+          </button>
+          <button class="tool lit" data-allow aria-label="Allow">
+            <Icon name="check" />
+          </button>
+        </div>
+        <div class="tools">
+          <span class="tool">
+            <Icon name="mic" />
+          </span>
+          <span class="tool">
+            <Icon name="click" />
+          </span>
+          <span class="tool">
+            <Icon name="shield" />
+          </span>
+          <span class="grow"></span>
+          <span class="tool">
+            <Icon name="settings" />
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mail" data-mail>
+      <aside>
+        <div class="lights">
+          <button class="light red" data-light="close" aria-label="Close">
+            <Icon name="x" />
+          </button>
+          <button class="light amber" data-light="hide" aria-label="Minimize">
+            <Icon name="minus" />
+          </button>
+          <button class="light green" data-light="zoom" aria-label="Zoom">
+            <Icon name="expand" class="grow" />
+            <Icon name="square" class="max" />
+          </button>
+        </div>
+        <button class="compose press" data-compose>
+          <Icon name="pencil" />
+          Compose
+        </button>
+        <button class="box on press" data-folder="inbox">
+          <Icon name="inbox" />
+          Inbox<span class="count" data-count="inbox"></span>
+        </button>
+        <button class="box press" data-folder="sent">
+          <Icon name="send" />
+          Sent<span class="count" data-count="sent"></span>
+        </button>
+        <button class="box press" data-folder="drafts">
+          <Icon name="file" />
+          Drafts<span class="count" data-count="drafts"></span>
+        </button>
+      </aside>
+      <ul class="list" data-list tabindex="0" aria-label="Messages"></ul>
+      <article class="read" data-read></article>
+    </div>
+
+    <div class="sheet" data-sheet>
+      <header>
+        New message
+        <button class="shut press" data-discard aria-label="Discard">
+          <Icon name="x" />
+        </button>
+      </header>
+      <label class="line">
+        <span>To</span>
+        <input data-to autocomplete="off" spellcheck="false" />
+      </label>
+      <label class="line">
+        <span>Subject</span>
+        <input data-subject autocomplete="off" />
+      </label>
+      <textarea class="text" data-body aria-label="Message"></textarea>
+      <footer>
+        <button class="send press" data-send>
+          <Icon name="send" />
+          Send
+        </button>
+        <span class="clip" data-clip>
+          <Icon name="clipboard" />
+          Clipboard restored
+        </span>
+      </footer>
+    </div>
+
+    <nav class="dock" aria-label="Dock">
+      <span class="app start" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z" />
+        </svg>
+      </span>
+      <button class="app press" data-dock-mail aria-label="Mail">
+        <Icon name="inbox" />
+        <i class="lamp"></i>
+      </button>
+      <span class="app notes" aria-hidden="true">
+        <Icon name="notebook" />
+      </span>
+      <span class="app term" aria-hidden="true">
+        <Icon name="terminal" />
+      </span>
+    </nav>
+
+    <p class="toast" data-toast>
+      <Icon name="check" />
+      <span data-toast-text>Message sent</span>
+    </p>
+    <div class="party" data-party aria-hidden="true"></div>
+    <div class="trail" data-trail aria-hidden="true"></div>
+    <div class="ripples" data-ripples aria-hidden="true"></div>
+    <svg class="cursor" data-cursor viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 3l14 7.5-6.2 1.6L9.6 18 5 3Z" />
+    </svg>
+  </div>
+
+  <figcaption class="try">
+    {ideas.map((idea) => (
+      <button class="idea press" data-idea={idea}>
+        {idea}
+      </button>
+    ))}
+    <span class="or">or click the notch and type</span>
+  </figcaption>
+</figure>
+
+<style>
+  .stage {
+    margin: 3.5rem 0 0;
+  }
+
+  .desk {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 14px;
+    background:
+      radial-gradient(110% 90% at 10% 110%, #6a3fd6 0%, transparent 55%),
+      radial-gradient(90% 80% at 100% 100%, #1d74de 0%, transparent 60%),
+      linear-gradient(180deg, #1c2140, #343a78);
+    box-shadow:
+      0 0 0 1px oklch(1 0 0 / 0.1),
+      0 50px 100px -40px #000d;
+    font-size: 13px;
+    user-select: none;
+  }
+
+  .desk.roll {
+    animation: roll 1.4s var(--ease);
+  }
+
+  .menubar {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    height: 28px;
+    padding: 0 10px 0 16px;
+    background: #0000004d;
+    backdrop-filter: blur(16px);
+    color: #ffffffd9;
+    font-size: 12px;
+  }
+
+  .clock {
+    margin-left: auto;
+    padding: 2px 6px;
+    border: 0;
+    border-radius: 5px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+  }
+
+  .clock:hover {
+    background: #ffffff1f;
+  }
+
+  .notch {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    z-index: 6;
+    width: 128px;
+    height: 32px;
+    translate: -50% 0;
+    transition-property: width, height, --ear, --foot;
+    transition-duration: 0.5s;
+    transition-timing-function: var(--spring);
+  }
+
+  .notch[data-state="hint"],
+  .notch[data-state="busy"] {
+    width: 300px;
+    height: 34px;
+  }
+
+  .notch[data-state="hear"] {
+    width: 360px;
+    height: 62px;
+  }
+
+  .notch[data-state="open"],
+  .notch[data-state="confirm"] {
+    --ear: 19px;
+    --foot: 24px;
+    width: 420px;
+    height: 146px;
+  }
+
+  .notch[data-state="confirm"] {
+    height: 78px;
+  }
+
+  .notch[data-state="open"].tall {
+    height: 172px;
+  }
+
+  .status:focus-visible {
+    outline: none;
+  }
+
+  .status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    height: 32px;
+    padding: 0 22px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  [data-state="busy"] .status,
+  [data-state="hear"] .status,
+  [data-state="hint"] .status {
+    justify-content: flex-start;
+  }
+
+  .face {
+    width: 16px;
+    height: 16px;
+  }
+
+  .face .icon {
+    width: 15px;
+    height: 15px;
+  }
+
+  .pip {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: color-mix(in oklab, var(--n-ink) 34%, transparent);
+  }
+
+  .mic {
+    color: var(--n-tint);
+  }
+
+  .go {
+    color: var(--n-good);
+  }
+
+  .wait {
+    color: var(--n-warn);
+  }
+
+  [data-state="busy"] .face .on:not([data-face="act"]) {
+    animation: pulse 1.2s ease-in-out infinite;
+  }
+
+  .headline {
+    min-width: 0;
+    overflow: hidden;
+    color: color-mix(in oklab, var(--n-ink) 60%, transparent);
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  [data-state="busy"] .headline {
+    flex: 1;
+    color: var(--n-ink);
+    font-family: var(--mono);
+    font-size: 11.5px;
+  }
+
+  [data-state="closed"] .headline,
+  [data-state="open"] .headline,
+  [data-state="confirm"] .headline {
+    display: none;
+  }
+
+  .status .meter,
+  .stop {
+    display: none;
+  }
+
+  [data-state="hear"] .meter {
+    display: flex;
+    margin-left: auto;
+  }
+
+  [data-state="busy"] .stop {
+    display: grid;
+    width: 24px;
+    height: 24px;
+  }
+
+  .stop .icon {
+    width: 12px;
+    height: 12px;
+  }
+
+  .body {
+    position: relative;
+    padding: 0 12px 12px;
+  }
+
+  .body > * {
+    display: none;
+  }
+
+  .body > .said {
+    display: block;
+    height: 0;
+    overflow: hidden;
+    text-align: center;
+    font-size: 13px;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  [data-state="hear"] .body > .said {
+    height: auto;
+    opacity: 1;
+  }
+
+  .said :global(.fresh) {
+    animation: focus 0.32s var(--ease);
+  }
+
+  [data-state="open"] .body > .ask,
+  [data-state="open"] .body > .feed,
+  [data-state="open"] .body > .tools,
+  [data-state="confirm"] .body > .confirm {
+    display: flex;
+    animation: rise 0.36s var(--ease) both;
+  }
+
+  [data-state="open"] .body > .feed {
+    animation-delay: 0.04s;
+  }
+
+  [data-state="open"] .body > .tools,
+  [data-state="confirm"] .body > .confirm {
+    animation-delay: 0.08s;
+  }
+
+  .ask {
+    margin: 0;
+  }
+
+  .ask input {
+    width: 100%;
+    height: 32px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 12px;
+    outline: 0;
+    background: color-mix(in oklab, var(--n-ink) 9%, transparent);
+    color: var(--n-ink);
+    font: 13px var(--sans);
+    transition: background-color 0.15s;
+  }
+
+  .ask input:focus {
+    background: color-mix(in oklab, var(--n-ink) 16%, transparent);
+  }
+
+  .ask input::placeholder {
+    color: color-mix(in oklab, var(--n-ink) 38%, transparent);
+  }
+
+  .feed {
+    flex-direction: column;
+    justify-content: center;
+    min-height: 30px;
+    margin: 6px 2px;
+  }
+
+  .hint {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: color-mix(in oklab, var(--n-ink) 38%, transparent);
+    font-size: 12px;
+  }
+
+  .hint .icon {
+    width: 13px;
+    height: 13px;
+  }
+
+  .answer {
+    display: none;
+    font-size: 13px;
+    line-height: 17px;
+    animation: rise 0.3s var(--ease);
+  }
+
+  .has-answer .hint {
+    display: none;
+  }
+
+  .has-answer .answer {
+    display: block;
+  }
+
+  .tools,
+  .confirm {
+    align-items: center;
+    gap: 5px;
+  }
+
+  .grow {
+    flex: 1;
+  }
+
+  .ask-why {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+    line-height: 1.25;
+  }
+
+  .ask-why small {
+    color: var(--n-warn);
+    font-size: 11px;
+  }
+
+  .ask-why b {
+    overflow: hidden;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .confirm [data-allow]::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--n-accent);
+    opacity: 0;
+    animation: beckon 1.6s ease-out 0.6s infinite;
+  }
+
+  .mail {
+    position: absolute;
+    top: 9%;
+    left: 6%;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 170px 270px 1fr;
+    width: 76%;
+    height: 78%;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #fbfbfa;
+    color: #1d1d1f;
+    box-shadow:
+      0 0 0 1px #0000002e,
+      0 30px 70px -24px #000a;
+    transform-origin: 50% 120%;
+    transition-property:
+      top, left, width, height, opacity, scale, translate, border-radius,
+      background-color, color;
+    transition-duration: 0.45s;
+    transition-timing-function: var(--ease);
+  }
+
+  .mail.zoomed {
+    top: 28px;
+    left: 0;
+    width: 100%;
+    height: calc(100% - 28px - 64px);
+    border-radius: 0;
+  }
+
+  .mail.gone {
+    opacity: 0;
+    scale: 0.96;
+    pointer-events: none;
+  }
+
+  .mail.hidden {
+    opacity: 0;
+    scale: 0.1;
+    translate: 0 40%;
+    pointer-events: none;
+  }
+
+  .mail.dark {
+    background: #1e1e20;
+    color: #f2f2f4;
+  }
+
+  aside {
+    display: grid;
+    align-content: start;
+    gap: 2px;
+    padding: 12px 10px;
+    background: #f1f1ef;
+    border-right: 1px solid #0000000f;
+    transition: background-color 0.45s;
+  }
+
+  .dark aside {
+    background: #19191b;
+    border-color: #ffffff12;
+  }
+
+  .lights {
+    display: flex;
+    gap: 7px;
+    margin: 0 0 14px 4px;
+  }
+
+  .light {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 12px;
+    height: 12px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    color: #0009;
+    cursor: pointer;
+  }
+
+  .light::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+  }
+
+  .light .icon {
+    width: 8px;
+    height: 8px;
+    stroke-width: 3;
+    opacity: 0;
+    transition: opacity 0.1s;
+  }
+
+  .lights:hover .icon {
+    opacity: 1;
+  }
+
+  .red {
+    background: #ff5f57;
+  }
+
+  .amber {
+    background: #febc2e;
+  }
+
+  .green {
+    background: #28c840;
+  }
+
+  .compose {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 32px;
+    margin-bottom: 10px;
+    border: 0;
+    border-radius: 9px;
+    background: #1d1d1f;
+    color: #fff;
+    font: 500 12.5px var(--sans);
+    cursor: pointer;
+  }
+
+  .dark .compose {
+    background: #f2f2f4;
+    color: #111;
+  }
+
+  .compose .icon {
+    width: 13px;
+    height: 13px;
+  }
+
+  .pressed {
+    scale: 0.96;
+  }
+
+  .box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border: 0;
+    border-radius: 7px;
+    background: none;
+    color: inherit;
+    font: 12.5px var(--sans);
+    text-align: left;
+    opacity: 0.85;
+    cursor: pointer;
+  }
+
+  .box:hover {
+    background: #0000000a;
+  }
+
+  .box .icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  .box.on {
+    background: #0000001a;
+    font-weight: 500;
+    opacity: 1;
+  }
+
+  .dark .box.on {
+    background: #ffffff1a;
+  }
+
+  .count {
+    margin-left: auto;
+    opacity: 0.8;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .list {
+    margin: 0;
+    padding: 8px;
+    overflow-y: auto;
+    border-right: 1px solid #0000000f;
+    outline: 0;
+    list-style: none;
+    scrollbar-width: none;
+  }
+
+  .dark .list {
+    border-color: #ffffff12;
+  }
+
+  .list :global(li) {
+    display: grid;
+    gap: 1px;
+    padding: 9px 10px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: background-color 0.15s;
+  }
+
+  .list :global(li:hover) {
+    background: #0000000d;
+  }
+
+  .dark .list :global(li:hover) {
+    background: #ffffff0d;
+  }
+
+  .list :global(li.chosen) {
+    background: #0974e0;
+    color: #fff;
+  }
+
+  .list :global(li.chosen time),
+  .list :global(li.chosen .preview) {
+    opacity: 1;
+  }
+
+  .list :global(li.arrived) {
+    animation: arrive 0.5s var(--ease);
+  }
+
+  .list :global(.top) {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12.5px;
+  }
+
+  .list :global(time) {
+    opacity: 0.7;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .list :global(.unread b::before) {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin: 0 6px 1px 0;
+    border-radius: 50%;
+    background: #0a84ff;
+  }
+
+  .list :global(.chosen.unread b::before) {
+    background: #fff;
+  }
+
+  .list :global(.subject) {
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .list :global(.preview) {
+    overflow: hidden;
+    font-size: 11.5px;
+    opacity: 0.72;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .list :global(.empty) {
+    padding: 24px 10px;
+    opacity: 0.7;
+    text-align: center;
+    cursor: default;
+  }
+
+  .read {
+    padding: 26px 28px;
+    overflow-y: auto;
+    font-size: 12.5px;
+    line-height: 1.6;
+    user-select: text;
+  }
+
+  .read :global(h3) {
+    font-size: 17px;
+    letter-spacing: -0.02em;
+    animation: rise 0.3s var(--ease);
+  }
+
+  .read :global(.who) {
+    margin: 6px 0 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #0000000f;
+    font-weight: 500;
+  }
+
+  .dark .read :global(.who) {
+    border-color: #ffffff14;
+  }
+
+  .read :global(.who span) {
+    opacity: 0.7;
+    font-weight: 400;
+  }
+
+  .read :global(.words) {
+    white-space: pre-wrap;
+    animation: rise 0.3s var(--ease) 0.03s both;
+  }
+
+  .sheet {
+    position: absolute;
+    right: 7%;
+    bottom: 0;
+    z-index: 3;
+    display: grid;
+    grid-template-rows: auto auto auto 1fr auto;
+    width: 400px;
+    height: 330px;
+    overflow: hidden;
+    border-radius: 12px 12px 0 0;
+    background: #fff;
+    color: #1d1d1f;
+    box-shadow:
+      0 0 0 1px #00000024,
+      0 -20px 60px -20px #0008;
+    opacity: 0;
+    translate: 0 12px;
+    scale: 0.98;
+    transform-origin: 50% 100%;
+    pointer-events: none;
+    transition-property: opacity, translate, scale;
+    transition-duration: 0.32s;
+    transition-timing-function: var(--ease);
+  }
+
+  .sheet.shown {
+    opacity: 1;
+    translate: 0;
+    scale: 1;
+    pointer-events: auto;
+  }
+
+  .sheet.shake {
+    animation: shake 0.4s var(--ease);
+  }
+
+  .sheet header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 8px 6px 14px;
+    background: #2b2b2e;
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+
+  .shut {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: #fffc;
+    cursor: pointer;
+  }
+
+  .shut:hover {
+    background: #ffffff1f;
+  }
+
+  .shut .icon {
+    width: 13px;
+    height: 13px;
+  }
+
+  .line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 14px;
+    padding: 4px 0;
+    border-bottom: 1px solid #0000000f;
+    font-size: 12.5px;
+    transition: border-color 0.15s;
+  }
+
+  .line:focus-within,
+  .line.focus {
+    border-color: #0a84ff;
+  }
+
+  .line span {
+    width: 52px;
+    flex: none;
+    color: #6c6c6f;
+  }
+
+  .line input {
+    flex: 1;
+    min-width: 0;
+    height: 26px;
+    border: 0;
+    outline: 0;
+    background: none;
+    color: inherit;
+    font: 12.5px var(--sans);
+  }
+
+  .text {
+    margin: 10px 14px;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    color: inherit;
+    font: 12.5px/1.6 var(--sans);
+    resize: none;
+  }
+
+  .text.pasted {
+    animation: paste 0.7s var(--ease);
+  }
+
+  .sheet footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px 14px;
+  }
+
+  .send {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 16px;
+    background: #0974e0;
+    color: #fff;
+    font: 600 12.5px var(--sans);
+    cursor: pointer;
+  }
+
+  .send .icon,
+  .clip .icon {
+    width: 13px;
+    height: 13px;
+  }
+
+  .clip {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #6c6c6f;
+    font-size: 11.5px;
+    opacity: 0;
+    translate: -4px 0;
+    transition-property: opacity, translate;
+    transition-duration: 0.25s;
+  }
+
+  .clip.shown {
+    opacity: 1;
+    translate: 0;
+  }
+
+  .dock {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    z-index: 1;
+    display: flex;
+    gap: 6px;
+    padding: 6px;
+    translate: -50% 0;
+    border-radius: 16px;
+    background: #ffffff26;
+    backdrop-filter: blur(16px);
+    box-shadow:
+      inset 0 1px 0 #ffffff33,
+      0 0 0 1px #ffffff1a;
+  }
+
+  .app {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 11px;
+    background: linear-gradient(180deg, #4aa3ff, #0a6cff);
+    color: #fff;
+    cursor: pointer;
+    transition-property: scale, translate;
+    transition-duration: 0.2s;
+    transition-timing-function: var(--spring);
+  }
+
+  .app:hover {
+    translate: 0 -4px;
+  }
+
+  .app .icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .notes {
+    background: linear-gradient(180deg, #ffe680, #f5c400);
+    color: #6b5200;
+    cursor: default;
+  }
+
+  .term {
+    background: linear-gradient(180deg, #3a3a3e, #1c1c1e);
+    cursor: default;
+  }
+
+  .lamp {
+    position: absolute;
+    bottom: -5px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #fff;
+    opacity: 0.85;
+  }
+
+  .toast {
+    position: absolute;
+    bottom: 70px;
+    left: 50%;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 14px;
+    border-radius: 999px;
+    background: #1d1d1fe6;
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 500;
+    box-shadow: 0 10px 30px -10px #000a;
+    opacity: 0;
+    translate: -50% 10px;
+    transition-property: opacity, translate;
+    transition-duration: 0.3s;
+    transition-timing-function: var(--ease);
+  }
+
+  .toast .icon {
+    width: 14px;
+    height: 14px;
+    color: var(--good);
+  }
+
+  .toast.shown {
+    opacity: 1;
+    translate: -50% 0;
+  }
+
+  .party {
+    position: absolute;
+    inset: 0;
+    z-index: 9;
+    pointer-events: none;
+  }
+
+  .party :global(i) {
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    width: 7px;
+    height: 11px;
+    border-radius: 2px;
+    animation: confetti 1.6s cubic-bezier(0.2, 0.6, 0.4, 1) forwards;
+  }
+
+  .cursor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 8;
+    width: 22px;
+    height: 22px;
+    fill: #111;
+    stroke: #fff;
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 2px 3px #0007);
+    will-change: transform;
+    pointer-events: none;
+  }
+
+  .trail,
+  .ripples {
+    position: absolute;
+    inset: 0;
+    z-index: 7;
+    pointer-events: none;
+  }
+
+  .trail :global(i) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 50%;
+    background: var(--n-accent);
+  }
+
+  .ripples :global(i) {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    margin: -22px 0 0 -22px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--n-accent);
+    animation: ring 0.6s var(--ease) forwards;
+  }
+
+  .try {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 18px;
+  }
+
+  .idea {
+    height: 34px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 17px;
+    background: var(--surface);
+    color: var(--ink);
+    font: 500 13px var(--sans);
+    cursor: pointer;
+    box-shadow: 0 0 0 1px var(--hairline);
+  }
+
+  .idea:hover {
+    background: var(--raised);
+  }
+
+  .or {
+    color: var(--faint);
+    font-size: 13px;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 -6px;
+    }
+  }
+
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      translate: 0 -10px;
+      background: #0a84ff26;
+    }
+  }
+
+  @keyframes focus {
+    from {
+      opacity: 0.25;
+      filter: blur(3px);
+    }
+  }
+
+  @keyframes ring {
+    from {
+      opacity: 1;
+      scale: 0.25;
+    }
+    to {
+      opacity: 0;
+      scale: 1;
+    }
+  }
+
+  @keyframes beckon {
+    from {
+      opacity: 0.9;
+      scale: 0.9;
+    }
+    to {
+      opacity: 0;
+      scale: 1.35;
+    }
+  }
+
+  @keyframes paste {
+    from {
+      background: #0a84ff26;
+    }
+  }
+
+  @keyframes shake {
+    25% {
+      translate: -6px 0;
+    }
+    50% {
+      translate: 5px 0;
+    }
+    75% {
+      translate: -3px 0;
+    }
+  }
+
+  @keyframes roll {
+    to {
+      rotate: 360deg;
+    }
+  }
+
+  @keyframes confetti {
+    to {
+      translate: var(--dx) var(--dy);
+      rotate: var(--spin);
+      opacity: 0;
+    }
+  }
+
+  .activities,
+  .start,
+  .light .max {
+    display: none;
+  }
+
+  .desk[data-os="windows"] {
+    background:
+      radial-gradient(70% 80% at 50% 115%, #4f9dff 0%, transparent 60%),
+      radial-gradient(60% 60% at 90% 0%, #2f6fd955 0%, transparent 60%),
+      linear-gradient(180deg, #071a3d, #0f3473);
+  }
+
+  .desk[data-os="linux"] {
+    background:
+      radial-gradient(90% 90% at 0% 105%, #d9573b 0%, transparent 55%),
+      radial-gradient(80% 80% at 100% 0%, #3b2a75 0%, transparent 60%),
+      linear-gradient(160deg, #2a1535, #4b1f3e);
+  }
+
+  .desk[data-os="windows"] .menubar {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 3;
+    height: 44px;
+    padding: 0 12px;
+    background: #1c1c1ccc;
+    box-shadow: inset 0 1px 0 #ffffff14;
+  }
+
+  .desk[data-os="windows"] .menubar > :not(.clock),
+  .desk[data-os="linux"] .menubar > :is(b, span:not(.activities)) {
+    display: none;
+  }
+
+  .desk[data-os="linux"] .menubar {
+    height: 32px;
+    background: #1d1d22;
+    box-shadow: inset 0 -1px 0 #ffffff0f;
+  }
+
+  .desk[data-os="linux"] .activities {
+    display: block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #ffffff1f;
+    font-weight: 600;
+  }
+
+  .desk[data-os="windows"] .dock {
+    bottom: 4px;
+    z-index: 4;
+    gap: 4px;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+
+  .desk[data-os="windows"] .app {
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+  }
+
+  .desk[data-os="windows"] .app .icon,
+  .desk[data-os="windows"] .start svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .desk[data-os="windows"] .app:hover {
+    translate: 0;
+    background-color: #ffffff1a;
+  }
+
+  .desk[data-os="windows"] .start {
+    display: grid;
+    background: none;
+    color: #4cc2ff;
+    fill: currentColor;
+  }
+
+  .desk[data-os="windows"] .lamp {
+    bottom: 1px;
+    width: 14px;
+    height: 3px;
+    border-radius: 2px;
+    background: #4cc2ff;
+  }
+
+  .desk[data-os="linux"] .dock {
+    top: 32px;
+    bottom: 0;
+    left: 0;
+    flex-direction: column;
+    padding: 10px 7px;
+    translate: 0;
+    border-radius: 0;
+    background: #000000a6;
+    box-shadow: none;
+  }
+
+  .desk[data-os="linux"] .app:hover {
+    translate: 0;
+    scale: 1.06;
+  }
+
+  .desk[data-os="linux"] .lamp {
+    top: 50%;
+    bottom: auto;
+    left: -5px;
+    translate: 0 -50%;
+    background: #f08a5d;
+  }
+
+  .desk[data-os="windows"] .mail {
+    top: 7%;
+    border-radius: 8px;
+  }
+
+  .desk[data-os="linux"] .mail {
+    left: 11%;
+    width: 74%;
+  }
+
+  .desk[data-os="windows"] .mail.zoomed {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: calc(100% - 44px);
+    border-radius: 0;
+  }
+
+  .desk[data-os="linux"] .mail.zoomed {
+    top: 32px;
+    left: 54px;
+    width: calc(100% - 54px);
+    height: calc(100% - 32px);
+  }
+
+  .desk:not([data-os="mac"]) .lights {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 3;
+    margin: 0;
+  }
+
+  .desk:not([data-os="mac"]) .light {
+    background: none;
+    color: inherit;
+  }
+
+  .desk:not([data-os="mac"]) .light .icon {
+    width: 11px;
+    height: 11px;
+    stroke-width: 1.75;
+    opacity: 0.8;
+  }
+
+  .desk:not([data-os="mac"]) .light .grow {
+    display: none;
+  }
+
+  .desk:not([data-os="mac"]) .light .max {
+    display: block;
+  }
+
+  .desk:not([data-os="mac"]) .amber {
+    order: 1;
+  }
+
+  .desk:not([data-os="mac"]) .green {
+    order: 2;
+  }
+
+  .desk:not([data-os="mac"]) .red {
+    order: 3;
+  }
+
+  .desk:not([data-os="mac"]) .read {
+    padding-top: 40px;
+  }
+
+  .desk[data-os="windows"] .lights {
+    gap: 0;
+  }
+
+  .desk[data-os="windows"] .light {
+    width: 42px;
+    height: 30px;
+    border-radius: 0;
+  }
+
+  .desk[data-os="windows"] .light:hover {
+    background: #0000000f;
+  }
+
+  .desk[data-os="windows"] .dark .light:hover {
+    background: #ffffff14;
+  }
+
+  .desk[data-os="windows"] .red:hover {
+    background: #c42b1c;
+    color: #fff;
+  }
+
+  .desk[data-os="linux"] .lights {
+    top: 10px;
+    right: 10px;
+    gap: 10px;
+  }
+
+  .desk[data-os="linux"] .light {
+    width: 22px;
+    height: 22px;
+    background: #0000000f;
+  }
+
+  .desk[data-os="linux"] .dark .light {
+    background: #ffffff1a;
+  }
+
+  .desk[data-os="linux"] .light:hover {
+    background: #0000001f;
+  }
+
+  @media (max-width: 60rem) {
+    .desk {
+      aspect-ratio: 3 / 4;
+    }
+
+    .mail,
+    .mail.zoomed {
+      left: 4%;
+      width: 92%;
+      grid-template-columns: 1fr;
+      grid-template-rows: auto 1fr;
+    }
+
+    aside {
+      grid-auto-flow: column;
+      grid-template-columns: auto auto 1fr;
+      align-items: center;
+      padding: 8px;
+    }
+
+    .lights,
+    .box {
+      display: none;
+    }
+
+    .compose {
+      margin: 0;
+      padding: 0 12px;
+    }
+
+    .read {
+      display: none;
+    }
+
+    .sheet {
+      right: 4%;
+      width: 92%;
+    }
+
+    .notch[data-state="open"],
+    .notch[data-state="confirm"],
+    .notch[data-state="hear"] {
+      width: 92%;
+    }
+  }
+</style>
+
+<script>
+  import {
+    mailbox,
+    plonkReply,
+    type Folder,
+    type Mail,
+  } from "../scripts/mailbox";
+  import { Run, cursorKit, sleep } from "../scripts/stage";
+
+  type Face = "idle" | "hear" | "look" | "think" | "act" | "confirm";
+
+  const COLORS = [
+    "#ff453a",
+    "#ffd60a",
+    "#30d158",
+    "#0a84ff",
+    "#bf5af2",
+    "#ff9f0a",
+  ];
+
+  for (const hero of document.querySelectorAll<HTMLElement>("[data-hero]")) {
+    const one = <T extends HTMLElement = HTMLElement>(name: string) =>
+      hero.querySelector<T>(`[data-${name}]`)!;
+    const desk = one("desk");
+    const notch = one("notch");
+    const headline = one("headline");
+    const said = one("said");
+    const input = one<HTMLInputElement>("input");
+    const feed = one("feed");
+    const answer = one("answer");
+    const mail = one("mail");
+    const list = one("list");
+    const read = one("read");
+    const sheet = one("sheet");
+    const toast = one("toast");
+    const toastText = one("toast-text");
+    const clip = one("clip");
+    const to = one<HTMLInputElement>("to");
+    const subject = one<HTMLInputElement>("subject");
+    const body = one<HTMLTextAreaElement>("body");
+    const compose = one("compose");
+    const send = one("send");
+    const why = one("why");
+    const what = one("what");
+    const party = one("party");
+    const clock = one("clock");
+    const faces = [...hero.querySelectorAll<HTMLElement>("[data-face]")];
+    const pointer = cursorKit(
+      desk,
+      one("cursor"),
+      one("trail"),
+      one("ripples"),
+    );
+    const run = new Run();
+    let decide: ((allowed: boolean) => void) | null = null;
+    let folder: Folder = "inbox";
+    let chosen = 0;
+    let hours24 = false;
+
+    const pause = async (ms: number) => {
+      await sleep(ms);
+      run.check();
+    };
+
+    const face = (name: Face) =>
+      faces.forEach((icon) =>
+        icon.classList.toggle("on", icon.dataset.face === name),
+      );
+    const state = (name: string) => {
+      notch.dataset.state = name;
+      notch.classList.toggle("open", name === "open" || name === "confirm");
+    };
+    const tell = (words: string) => {
+      feed.classList.toggle("has-answer", words.length > 0);
+      answer.textContent = words;
+      notch.classList.toggle("tall", words.length > 44);
+    };
+    const flash = (words: string) => {
+      toastText.textContent = words;
+      toast.classList.add("shown");
+      setTimeout(() => toast.classList.remove("shown"), 2400);
+    };
+
+    const counts = () => {
+      hero.querySelectorAll<HTMLElement>("[data-count]").forEach((count) => {
+        const box = count.dataset.count as Folder;
+        const number =
+          box === "inbox"
+            ? mailbox.inbox.filter((item) => item.unread).length
+            : mailbox[box].length;
+        count.textContent = number ? String(number) : "";
+      });
+    };
+
+    const show = (index: number) => {
+      const item = mailbox[folder][index];
+      chosen = Math.max(0, index);
+      list
+        .querySelectorAll("li[data-at]")
+        .forEach((row, at) => row.classList.toggle("chosen", at === index));
+      if (!item) {
+        read.replaceChildren();
+        return;
+      }
+      item.unread = false;
+      list.querySelector(`li[data-at="${index}"]`)?.classList.remove("unread");
+      counts();
+      const title = document.createElement("h3");
+      title.textContent = item.subject;
+      const who = document.createElement("p");
+      who.className = "who";
+      who.append(folder === "sent" ? "me " : `${item.from} `);
+      const whom = document.createElement("span");
+      whom.textContent = folder === "sent" ? `to ${item.to}` : "to me";
+      who.append(whom);
+      const words = document.createElement("p");
+      words.className = "words";
+      words.textContent = item.text;
+      read.replaceChildren(title, who, words);
+    };
+
+    const row = (item: Mail, index: number, fresh: boolean) => {
+      const line = document.createElement("li");
+      line.dataset.at = String(index);
+      line.classList.toggle("unread", item.unread);
+      if (fresh && index === 0) line.classList.add("arrived");
+      const top = document.createElement("div");
+      top.className = "top";
+      const name = document.createElement("b");
+      name.textContent = folder === "sent" ? `To: ${item.to}` : item.from;
+      const at = document.createElement("time");
+      at.textContent = item.at;
+      top.append(name, at);
+      const title = document.createElement("span");
+      title.className = "subject";
+      title.textContent = item.subject;
+      const preview = document.createElement("span");
+      preview.className = "preview";
+      preview.textContent = item.text.replace(/\s+/g, " ");
+      line.append(top, title, preview);
+      line.addEventListener("click", () => show(index));
+      return line;
+    };
+
+    const render = (fresh = false) => {
+      const items = mailbox[folder];
+      const empty = Object.assign(document.createElement("li"), {
+        className: "empty",
+        textContent: "Nothing here",
+      });
+      list.replaceChildren(
+        ...(items.length
+          ? items.map((item, index) => row(item, index, fresh))
+          : [empty]),
+      );
+      counts();
+      show(Math.min(chosen, items.length - 1));
+    };
+
+    const openFolder = (name: Folder) => {
+      folder = name;
+      chosen = 0;
+      hero
+        .querySelectorAll<HTMLElement>("[data-folder]")
+        .forEach((box) =>
+          box.classList.toggle("on", box.dataset.folder === name),
+        );
+      render();
+    };
+
+    const openSheet = () => {
+      mail.classList.remove("gone", "hidden");
+      sheet.classList.add("shown");
+    };
+
+    const clearSheet = () => {
+      sheet.classList.remove("shown");
+      clip.classList.remove("shown");
+      to.value = subject.value = body.value = "";
+    };
+
+    const deliver = () => {
+      const address = to.value.trim();
+      if (!/^\S+@\S+\.\S+$/.test(address) && !/^[a-z]+$/i.test(address)) {
+        sheet.classList.remove("shake");
+        void sheet.offsetWidth;
+        sheet.classList.add("shake");
+        to.focus();
+        return;
+      }
+      const name = address.split("@")[0];
+      mailbox.sent.unshift({
+        from: "me",
+        to: name[0].toUpperCase() + name.slice(1),
+        subject: subject.value.trim() || "(no subject)",
+        text: body.value.trim(),
+        at: "now",
+        unread: false,
+      });
+      clearSheet();
+      flash("Message sent");
+      if (folder === "sent") render(true);
+      counts();
+      if (name.toLowerCase() !== "plonk") return;
+      setTimeout(() => {
+        mailbox.inbox.unshift({ ...plonkReply });
+        if (folder === "inbox") {
+          chosen += 1;
+          render(true);
+        }
+        counts();
+        flash("New mail from plonk");
+      }, 1800);
+    };
+
+    const plan = (request: string) => {
+      const match =
+        /(?:e-?mail|mail|write to|message)\s+([a-z]+)\s*(?:that|saying|to say|:)?\s*(.*)/i.exec(
+          request,
+        );
+      if (!match) return null;
+      const name = match[1][0].toUpperCase() + match[1].slice(1).toLowerCase();
+      const raw = (match[2] || "I'm running 10 minutes late")
+        .replace(/^(that|saying)\s+/i, "")
+        .trim();
+      const line =
+        raw[0].toUpperCase() +
+        raw
+          .slice(1)
+          .replace(/\bi'm\b/gi, "I'm")
+          .replace(/\bi\b/g, "I");
+      const sentence = /[.!?]$/.test(line) ? line : `${line}.`;
+      const words = sentence.replace(/[.!?]$/, "").split(/\s+/);
+      return {
+        name,
+        address:
+          name.toLowerCase() === "plonk"
+            ? "plonk"
+            : `${name.toLowerCase()}@example.com`,
+        subject: words.slice(0, 5).join(" ") + (words.length > 5 ? "…" : ""),
+        text: `Hi ${name},\n\n${sentence}\n\nThanks`,
+      };
+    };
+
+    const hear = async (request: string) => {
+      state("hear");
+      face("hear");
+      said.textContent = "";
+      for (const word of request.split(" ")) {
+        await pause(170);
+        run.check();
+        const fresh = document.createElement("span");
+        fresh.className = "fresh";
+        fresh.textContent = (said.textContent ? " " : "") + word;
+        said.append(fresh);
+      }
+      await pause(450);
+    };
+
+    const busy = (kind: Face, words: string) => {
+      run.check();
+      state("busy");
+      face(kind);
+      headline.textContent = words;
+    };
+
+    const typeInto = async (field: HTMLInputElement, words: string) => {
+      for (const letter of words) {
+        field.value += letter;
+        await pause(32);
+        run.check();
+      }
+    };
+
+    const finish = async (words: string) => {
+      state("open");
+      face("idle");
+      tell(words);
+      await pause(3800);
+      run.check();
+      state("closed");
+      tell("");
+    };
+
+    const ask = async (whyText: string, whatText: string) => {
+      state("confirm");
+      face("confirm");
+      why.textContent = whyText;
+      what.textContent = whatText;
+      tell("");
+      const allowed = await new Promise<boolean>((done) => {
+        decide = done;
+        setTimeout(() => done(true), 7000);
+      });
+      decide = null;
+      run.check();
+      return allowed;
+    };
+
+    const confetti = () => {
+      for (let at = 0; at < 60; at += 1) {
+        const bit = document.createElement("i");
+        const angle = Math.random() * Math.PI;
+        const far = 120 + Math.random() * 260;
+        bit.style.background = COLORS[at % COLORS.length];
+        bit.style.setProperty("--dx", `${Math.cos(angle) * far}px`);
+        bit.style.setProperty("--dy", `${Math.sin(angle) * far + 120}px`);
+        bit.style.setProperty("--spin", `${Math.random() * 720 - 360}deg`);
+        bit.style.animationDelay = `${Math.random() * 120}ms`;
+        party.append(bit);
+        setTimeout(() => bit.remove(), 1900);
+      }
+    };
+
+    const eggs: [RegExp, (request: string) => Promise<void>][] = [
+      [
+        /barrel roll/i,
+        async () => {
+          busy("act", "key ctrl+alt+spin");
+          desk.classList.remove("roll");
+          void desk.offsetWidth;
+          desk.classList.add("roll");
+          await pause(1500);
+          await finish("Wheee.");
+        },
+      ],
+      [
+        /party|celebrate|confetti/i,
+        async () => {
+          busy("act", "party 500 500");
+          confetti();
+          await pause(900);
+          await finish("Party time.");
+        },
+      ],
+      [
+        /dark mode|light mode/i,
+        async (request) => {
+          const dark = !/light/i.test(request);
+          busy("act", "click 840 120");
+          await pause(700);
+          mail.classList.toggle("dark", dark);
+          await finish(dark ? "Dark mode is on." : "Light mode is on.");
+        },
+      ],
+      [
+        /who (are|made) you|what are you|^hi\b|^hello\b/i,
+        async () =>
+          finish(
+            "I'm plonk. I live in your notch and do the work for you.",
+          ),
+      ],
+      [
+        /sandwich/i,
+        async () => {
+          const yes = await ask(
+            "This runs as administrator",
+            "sudo make me a sandwich",
+          );
+          await finish(
+            yes ? "Okay. One sandwich, coming up." : "Fine, make it yourself.",
+          );
+        },
+      ],
+      [
+        /rm\s+-rf|format c|delete everything/i,
+        async () => {
+          busy("look", "Looking at the screen");
+          await pause(700);
+          await finish("Never typed. That one can wipe your computer.");
+        },
+      ],
+    ];
+
+    const act = async (request: string, spoken: boolean) => {
+      run.start();
+      tell("");
+      try {
+        if (spoken) await hear(request);
+        const egg = eggs.find(([pattern]) => pattern.test(request));
+        if (egg) {
+          await egg[1](request);
+          return;
+        }
+        const email = plan(request);
+        busy("look", "Looking at the screen");
+        await pause(900);
+        run.check();
+        if (!email) {
+          await finish(
+            "Here on the website, I can only send emails. The Hidden Bonus email has a few more tricks.",
+          );
+          return;
+        }
+        clearSheet();
+        busy("think", "click 120 96");
+        await pause(650);
+        busy("act", "click 120 96");
+        mail.classList.remove("gone", "hidden");
+        await pointer.click(compose, run);
+        openSheet();
+        await pause(420);
+        busy("act", "click 640 418");
+        await pointer.click(to, run);
+        to.parentElement?.classList.add("focus");
+        busy("act", `type ${email.address}`);
+        await typeInto(to, email.address);
+        to.parentElement?.classList.remove("focus");
+        busy("act", "key tab");
+        subject.parentElement?.classList.add("focus");
+        await pause(250);
+        busy("act", `type ${email.subject}`);
+        await typeInto(subject, email.subject);
+        subject.parentElement?.classList.remove("focus");
+        busy("act", "key tab");
+        await pause(300);
+        busy("act", `type Hi ${email.name},…`);
+        body.value = email.text;
+        body.classList.remove("pasted");
+        void body.offsetWidth;
+        body.classList.add("pasted");
+        clip.classList.add("shown");
+        await pause(900);
+        run.check();
+        await pointer.hover(send, run);
+        if (
+          !(await ask(
+            "This sends an email",
+            `click Send · to ${email.address}`,
+          ))
+        ) {
+          await finish("Stopped. Nothing was sent.");
+          return;
+        }
+        busy("act", "click Send");
+        await pointer.click(send, run);
+        deliver();
+        await pause(400);
+        await finish(`Sent to ${email.name}.`);
+      } catch {
+        return;
+      }
+    };
+
+    const submit = (request: string, spoken: boolean) => {
+      if (!request.trim()) return;
+      input.value = "";
+      input.blur();
+      act(request.trim(), spoken);
+    };
+
+    one("status").addEventListener("click", () => {
+      const now = notch.dataset.state;
+      if (now === "busy" || now === "hear" || now === "confirm") return;
+      if (now === "open") {
+        state("closed");
+        face("idle");
+        return;
+      }
+      run.stop();
+      state("open");
+      face("idle");
+      tell("");
+      setTimeout(() => input.focus(), 60);
+    });
+    notch.addEventListener("mouseenter", () => {
+      if (notch.dataset.state !== "closed") return;
+      state("hint");
+      headline.textContent = "Hold ctrl+space";
+      face("hear");
+    });
+    notch.addEventListener("mouseleave", () => {
+      if (notch.dataset.state !== "hint") return;
+      state("closed");
+      face("idle");
+    });
+    one("stop").addEventListener("click", (event) => {
+      event.stopPropagation();
+      run.stop();
+      clearSheet();
+      state("open");
+      face("idle");
+      tell("Stopped.");
+    });
+    one("ask").addEventListener("submit", (event) => {
+      event.preventDefault();
+      submit(input.value, false);
+    });
+    input.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      state("closed");
+      face("idle");
+    });
+    one("allow").addEventListener("click", () => decide?.(true));
+    one("deny").addEventListener("click", () => decide?.(false));
+
+    compose.addEventListener("click", (event) => {
+      if (!event.isTrusted) return;
+      run.stop();
+      clearSheet();
+      openSheet();
+      setTimeout(() => to.focus(), 80);
+    });
+    one("discard").addEventListener("click", clearSheet);
+    send.addEventListener("click", (event) => {
+      if (event.isTrusted) deliver();
+    });
+    hero
+      .querySelectorAll<HTMLElement>("[data-folder]")
+      .forEach((box) =>
+        box.addEventListener("click", () =>
+          openFolder(box.dataset.folder as Folder),
+        ),
+      );
+    list.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+      event.preventDefault();
+      const next = chosen + (event.key === "ArrowDown" ? 1 : -1);
+      if (next >= 0 && next < mailbox[folder].length) show(next);
+    });
+    hero.querySelectorAll<HTMLElement>("[data-light]").forEach((light) =>
+      light.addEventListener("click", () => {
+        const kind = light.dataset.light;
+        if (kind === "zoom") mail.classList.toggle("zoomed");
+        if (kind === "close") mail.classList.add("gone");
+        if (kind === "hide") mail.classList.add("hidden");
+        if (kind !== "zoom") sheet.classList.remove("shown");
+      }),
+    );
+    one("dock-mail").addEventListener("click", () =>
+      mail.classList.remove("gone", "hidden"),
+    );
+    clock.addEventListener("click", () => {
+      hours24 = !hours24;
+      clock.textContent = hours24 ? "21:41" : "9:41";
+    });
+    hero
+      .querySelectorAll<HTMLElement>("[data-idea]")
+      .forEach((idea) =>
+        idea.addEventListener("click", () =>
+          submit(idea.dataset.idea ?? "", true),
+        ),
+      );
+
+    render();
+    pointer.rest();
+    addEventListener("resize", () => pointer.rest());
+    new IntersectionObserver(
+      (seen, watcher) => {
+        if (seen.some((entry) => entry.isIntersecting)) {
+          watcher.disconnect();
+          setTimeout(
+            () => submit("email Sam that I'm running 10 minutes late", true),
+            900,
+          );
+        }
+      },
+      { threshold: 0.55 },
+    ).observe(desk);
+  }
+</script>

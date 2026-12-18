@@ -1,0 +1,545 @@
+---
+import Icon from "./Icon.astro";
+---
+
+<div class="hands" data-hands>
+  <div class="tile">
+    <div class="scene">
+      <p class="para">
+        <span>The deck is ready for review.</span>
+        <span class="pick">Pricing moved to slide four.</span>
+        <span>Notes are in the appendix.</span>
+      </p>
+      <span class="ptr p-triple"></span>
+    </div>
+    <h3>Triple-click</h3>
+    <p>Selects a whole line</p>
+  </div>
+
+  <div class="tile">
+    <div class="scene">
+      <span class="folder"><Icon name="folder" /></span>
+      <span class="doc"><Icon name="file" /></span>
+      <span class="ptr p-drag"></span>
+    </div>
+    <h3>Drag and drop</h3>
+    <p>Moves files where they belong</p>
+  </div>
+
+  <div class="tile">
+    <div class="scene">
+      <ul class="feed">
+        <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+      </ul>
+      <span class="thumb"></span>
+    </div>
+    <h3>Scroll both ways</h3>
+    <p>Up, down and sideways</p>
+  </div>
+
+  <div class="tile">
+    <div class="scene">
+      <kbd class="cap">↓</kbd>
+      <span class="times"><span>×1</span><span>×2</span><span>×3</span><span>×4</span><span>×5</span></span>
+    </div>
+    <h3>Repeat a key</h3>
+    <p>Presses a key as often as needed</p>
+  </div>
+
+  <div class="tile">
+    <div class="scene">
+      <div class="field"><span class="fill">Hi Sam, running ten minutes late. See you soon!</span></div>
+      <span class="restored"><Icon name="clipboard" />Clipboard restored</span>
+    </div>
+    <h3>Pastes, then tidies up</h3>
+    <p>Long text in a blink, your copy kept</p>
+  </div>
+
+  <div class="tile">
+    <div class="scene">
+      <div class="launcher"><Icon name="search" /><span class="query">Notes</span></div>
+      <div class="app"><b>Notes</b><i></i><i></i><i></i></div>
+    </div>
+    <h3>Opens any app</h3>
+    <p>Just say the app's name</p>
+  </div>
+
+  <div class="tile">
+    <div class="scene shot">
+      <div class="page"><i></i><i></i><i></i></div>
+      <span class="flash"></span>
+      <span class="snap"><span class="tiny"><i></i><i></i></span>Copied</span>
+    </div>
+    <h3>Screenshots to share</h3>
+    <p>Snap the screen, ready to send</p>
+  </div>
+
+  <div class="tile">
+    <div class="scene">
+      <div class="note">
+        <b><Icon name="notebook" />memory.txt</b>
+        <span>prefers dark mode</span>
+        <span>works 9 to 5</span>
+        <span class="new">likes tea, not coffee</span>
+      </div>
+    </div>
+    <h3>Remembers you</h3>
+    <p>Little notes so you repeat less</p>
+  </div>
+</div>
+
+<style>
+  .hands {
+    --loop: 5s;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+
+  .hands :global(*) {
+    animation-play-state: paused;
+  }
+
+  .hands.live :global(*) {
+    animation-play-state: running;
+  }
+
+  .tile {
+    padding: 0.5rem 0.5rem 1rem;
+    border-radius: 1.25rem;
+    background: var(--surface);
+    box-shadow: 0 0 0 1px var(--hairline);
+  }
+
+  .tile h3 {
+    margin: 1rem 0.6rem 0;
+    font-size: 0.9375rem;
+    letter-spacing: -0.02em;
+  }
+
+  .tile > p {
+    margin: 0.2rem 0.6rem 0;
+    color: var(--muted);
+    font-size: 0.8125rem;
+  }
+
+  .scene {
+    position: relative;
+    container-type: inline-size;
+    display: grid;
+    place-items: center;
+    height: 9.5rem;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background: #f4f4f2;
+    color: #1d1d1f;
+  }
+
+  .ptr {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    background: #111;
+    clip-path: polygon(0 0, 100% 55%, 55% 62%, 38% 100%);
+    filter: drop-shadow(0 1px 1px #fff) drop-shadow(0 2px 2px #0005);
+  }
+
+  .para {
+    display: grid;
+    gap: 3px;
+    width: 82%;
+    font-size: 11.5px;
+  }
+
+  .pick {
+    border-radius: 3px;
+    animation: pick var(--loop) infinite;
+  }
+
+  .p-triple {
+    top: 52%;
+    left: 60%;
+    animation: tap3 var(--loop) infinite;
+  }
+
+  .folder,
+  .doc {
+    position: absolute;
+    display: grid;
+    place-items: center;
+  }
+
+  .folder {
+    right: 18%;
+    color: #0a84ff;
+    animation: gulp var(--loop) infinite;
+  }
+
+  .folder .icon {
+    width: 46px;
+    height: 46px;
+    fill: #0a84ff26;
+  }
+
+  .doc {
+    left: 18%;
+    animation: carry var(--loop) var(--ease) infinite;
+  }
+
+  .doc .icon {
+    width: 30px;
+    height: 30px;
+    fill: #fff;
+  }
+
+  .p-drag {
+    top: calc(50% + 4px);
+    left: calc(18% + 18px);
+    animation: carry var(--loop) var(--ease) infinite;
+  }
+
+  .feed {
+    display: grid;
+    gap: 6px;
+    width: 70%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    animation: roll var(--loop) var(--ease) infinite;
+  }
+
+  .feed li {
+    height: 20px;
+    border-radius: 6px;
+    background: #e3e3df;
+  }
+
+  .feed li:nth-child(odd) {
+    width: 80%;
+  }
+
+  .thumb {
+    position: absolute;
+    top: 14px;
+    right: 10px;
+    width: 4px;
+    height: 34px;
+    border-radius: 2px;
+    background: #0003;
+    animation: thumb var(--loop) var(--ease) infinite;
+  }
+
+  .cap {
+    min-width: 54px;
+    padding: 12px 0;
+    border-radius: 10px;
+    background: #fff;
+    color: #1d1d1f;
+    font-size: 18px;
+    box-shadow: inset 0 -3px 0 #0002, 0 0 0 1px #0000001a;
+    animation: tap5 var(--loop) infinite;
+  }
+
+  .times {
+    position: absolute;
+    right: 26%;
+    display: grid;
+    font: 500 14px var(--mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .times span {
+    grid-area: 1 / 1;
+    opacity: 0;
+    animation: count var(--loop) infinite;
+  }
+
+  .times span:nth-child(2) {
+    animation-name: count2;
+  }
+
+  .times span:nth-child(3) {
+    animation-name: count3;
+  }
+
+  .times span:nth-child(4) {
+    animation-name: count4;
+  }
+
+  .times span:nth-child(5) {
+    animation-name: count5;
+  }
+
+  .field {
+    width: 82%;
+    min-height: 54px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 0 0 1px #0000001a;
+    font-size: 11.5px;
+  }
+
+  .fill {
+    border-radius: 3px;
+    animation: pasted var(--loop) infinite;
+  }
+
+  .restored {
+    position: absolute;
+    bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #6e6e73;
+    font-size: 11px;
+    animation: late var(--loop) infinite;
+  }
+
+  .restored .icon {
+    width: 12px;
+    height: 12px;
+  }
+
+  .launcher {
+    position: absolute;
+    top: 22px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 72%;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 6px 20px -8px #0004, 0 0 0 1px #0000001a;
+    font-size: 12px;
+    animation: away var(--loop) infinite;
+  }
+
+  .launcher .icon {
+    width: 13px;
+    height: 13px;
+    color: #6c6c6f;
+  }
+
+  .query {
+    display: inline-block;
+    width: 5ch;
+    overflow: hidden;
+    font-family: var(--mono);
+    white-space: nowrap;
+    animation: typed var(--loop) steps(5) infinite;
+  }
+
+  .app {
+    display: grid;
+    gap: 5px;
+    width: 58%;
+    padding: 10px;
+    border-radius: 10px;
+    background: #fff8d6;
+    box-shadow: 0 10px 30px -10px #0005, 0 0 0 1px #0000001a;
+    font-size: 11px;
+    animation: pop var(--loop) var(--spring) infinite;
+  }
+
+  .app i {
+    height: 5px;
+    border-radius: 3px;
+    background: #0000001f;
+  }
+
+  .page {
+    display: grid;
+    gap: 6px;
+    width: 70%;
+    padding: 12px;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 0 0 1px #0000001a;
+  }
+
+  .page i {
+    height: 8px;
+    border-radius: 4px;
+    background: #e3e3df;
+  }
+
+  .flash {
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    opacity: 0;
+    animation: flash var(--loop) infinite;
+  }
+
+  .snap {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px 4px 4px;
+    border-radius: 8px;
+    background: #1d1d1f;
+    color: #fff;
+    font-size: 11px;
+    animation: fly var(--loop) var(--ease) infinite;
+  }
+
+  .tiny {
+    display: grid;
+    gap: 3px;
+    width: 26px;
+    padding: 4px;
+    border-radius: 4px;
+    background: #fff;
+  }
+
+  .tiny i {
+    height: 3px;
+    border-radius: 2px;
+    background: #ccc;
+  }
+
+  .note {
+    display: grid;
+    gap: 4px;
+    width: 76%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 0 0 1px #0000001a;
+    font-size: 11.5px;
+  }
+
+  .note b {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 2px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: #6e6e73;
+  }
+
+  .note .icon {
+    width: 12px;
+    height: 12px;
+  }
+
+  .new {
+    animation: note var(--loop) var(--ease) infinite;
+  }
+
+  @keyframes pick {
+    0%, 30% { background: transparent; }
+    34%, 85% { background: #0a84ff40; }
+    90%, 100% { background: transparent; }
+  }
+
+  @keyframes tap3 {
+    0%, 20%, 24%, 26%, 30%, 32%, 100% { scale: 1; }
+    22%, 28%, 31% { scale: 0.85; }
+  }
+
+  @keyframes carry {
+    0%, 20% { translate: 0 0; }
+    55%, 80% { translate: calc(64cqw - 30px) 0; opacity: 1; }
+    86% { translate: calc(64cqw - 30px) 0; opacity: 0; }
+    96% { translate: 0 0; opacity: 0; }
+    100% { translate: 0 0; opacity: 1; }
+  }
+
+  @keyframes gulp {
+    0%, 55% { scale: 1; }
+    62% { scale: 1.12; }
+    70%, 100% { scale: 1; }
+  }
+
+  @keyframes roll {
+    0%, 15% { translate: 0 30px; }
+    60%, 80% { translate: 0 -70px; }
+    100% { translate: 0 30px; }
+  }
+
+  @keyframes thumb {
+    0%, 15% { translate: 0 0; }
+    60%, 80% { translate: 0 70px; }
+    100% { translate: 0 0; }
+  }
+
+  @keyframes tap5 {
+    0%, 14%, 20%, 28%, 34%, 42%, 48%, 56%, 62%, 70%, 100% { translate: 0 0; box-shadow: inset 0 -3px 0 #0002, 0 0 0 1px #0000001a; }
+    17%, 31%, 45%, 59%, 73% { translate: 0 2px; box-shadow: inset 0 -1px 0 #0002, 0 0 0 1px #0000001a; }
+  }
+
+  @keyframes count { 0%, 16% { opacity: 0; } 17%, 30% { opacity: 1; } 31%, 100% { opacity: 0; } }
+  @keyframes count2 { 0%, 30% { opacity: 0; } 31%, 44% { opacity: 1; } 45%, 100% { opacity: 0; } }
+  @keyframes count3 { 0%, 44% { opacity: 0; } 45%, 58% { opacity: 1; } 59%, 100% { opacity: 0; } }
+  @keyframes count4 { 0%, 58% { opacity: 0; } 59%, 72% { opacity: 1; } 73%, 100% { opacity: 0; } }
+  @keyframes count5 { 0%, 72% { opacity: 0; } 73%, 92% { opacity: 1; } 96%, 100% { opacity: 0; } }
+
+  @keyframes pasted {
+    0%, 25% { opacity: 0; background: transparent; }
+    26% { opacity: 1; background: #0a84ff38; }
+    50%, 90% { opacity: 1; background: transparent; }
+    100% { opacity: 0; }
+  }
+
+  @keyframes late {
+    0%, 45% { opacity: 0; translate: 0 4px; }
+    55%, 90% { opacity: 1; translate: 0 0; }
+    100% { opacity: 0; }
+  }
+
+  @keyframes typed {
+    0%, 10% { width: 0; }
+    40%, 100% { width: 5ch; }
+  }
+
+  @keyframes away {
+    0%, 48% { opacity: 1; translate: 0 0; }
+    56%, 92% { opacity: 0; translate: 0 -6px; }
+    100% { opacity: 1; translate: 0 0; }
+  }
+
+  @keyframes pop {
+    0%, 50% { opacity: 0; scale: 0.9; }
+    62%, 90% { opacity: 1; scale: 1; }
+    100% { opacity: 0; scale: 0.96; }
+  }
+
+  @keyframes flash {
+    0%, 30% { opacity: 0; }
+    33% { opacity: 0.9; }
+    45%, 100% { opacity: 0; }
+  }
+
+  @keyframes fly {
+    0%, 34% { opacity: 0; translate: -60px -40px; scale: 1.6; }
+    48%, 88% { opacity: 1; translate: 0 0; scale: 1; }
+    100% { opacity: 0; translate: 0 6px; scale: 1; }
+  }
+
+  @keyframes note {
+    0%, 30% { opacity: 0; translate: 0 6px; filter: blur(3px); }
+    42%, 90% { opacity: 1; translate: 0 0; filter: blur(0); }
+    100% { opacity: 0; }
+  }
+</style>
+
+<script>
+  import { whenSeen } from "../scripts/stage";
+
+  for (const hands of document.querySelectorAll<HTMLElement>("[data-hands]")) {
+    whenSeen(
+      hands,
+      () => hands.classList.add("live"),
+      () => hands.classList.remove("live"),
+    );
+  }
+</script>
