@@ -1,0 +1,25 @@
+[package]
+name = "plonk-desktop"
+description = "the eyes and hands of plonk: screen capture and synthetic input"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+plonk-core.workspace = true
+arboard.workspace = true
+enigo.workspace = true
+image.workspace = true
+muxide.workspace = true
+open.workspace = true
+openh264.workspace = true
+thiserror.workspace = true
+xa11y.workspace = true
+xcap.workspace = true
+
+[target.'cfg(target_os = "windows")'.dependencies]
+winsafe.workspace = true
+
+[lints]
+workspace = true
