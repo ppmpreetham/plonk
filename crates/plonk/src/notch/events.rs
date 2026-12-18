@@ -2,14 +2,17 @@ use std::{mem, sync::atomic::Ordering};
 
 use gpui::{Context, SharedString, Window};
 use plonk_core::{Mode, is_stop};
+use plonk_panel::Note;
 use plonk_prefs::Talk;
 
 use super::{Notch, Page, hearing_area, prefs::VoiceFile, text};
 use crate::{
-    config::{BARS, NO_AGENT, NO_MODEL, NO_VOICE, REDRAW_WAIT, WELCOME},
+    config::{
+        BARS, CHECKING, LATEST, NO_AGENT, NO_MODEL, NO_UPDATER, NO_VOICE, REDRAW_WAIT, WELCOME,
+    },
     platform::{Front, fit, wake_frames},
     signal::{Ask, Goal, Item, Job, Key, Line, Phase, STOP, Signal, VoiceCmd, clip},
-    update,
+    update::{self, Wake},
 };
 
 impl Notch {
@@ -140,10 +143,13 @@ impl Notch {
             self.set_open(false, window, cx);
         }
         let (notch, own) = (cx.weak_entity(), window.window_handle());
-        plonk_panel::open(&self.home, cx, move |cx| {
+        plonk_panel::open(&self.home, cx, move |note, cx| {
             let _ = own.update(cx, |_, window, cx| {
                 notch.update(cx, |notch, cx| {
-                    notch.reload(window, cx);
+                    match note {
+                        Note::Changed => notch.reload(window, cx),
+                        Note::CheckUpdates => notch.check_updates(window, cx),
+                    }
                     cx.notify();
                 })
             });
@@ -178,10 +184,20 @@ impl Notch {
         }
     }
 
+    pub(super) fn check_updates(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        if self.updates.send(Wake::Check).is_err() {
+            self.fail(NO_UPDATER);
+        } else {
+            self.answer = Some((SharedString::new_static(CHECKING), false));
+        }
+        self.show(window, cx);
+    }
+
     fn on_tray(&mut self, item: Item, window: &mut Window, cx: &mut Context<Self>) {
         match item {
             Item::Open => self.ask(window, cx),
             Item::Listen => self.toggle_ears(),
+            Item::Check => self.check_updates(window, cx),
             Item::More => self.more(window, cx),
             Item::Autostart => self.set_autostart(!self.prefs.autostart),
             Item::Speak => {
@@ -256,7 +272,26 @@ impl Notch {
                 self.recording = on;
                 self.show_flags();
             }
-            Signal::Update(version) => self.update = Some(text(&version)),
+            Signal::Update(version) => {
+                self.update = Some(text(&version));
+                if self
+                    .answer
+                    .as_ref()
+                    .is_some_and(|(said, _)| said == CHECKING)
+                {
+                    self.answer = Some((
+                        text(&clip::<80>(format_args!(
+                            "plonk {version} is ready to install."
+                        ))),
+                        false,
+                    ));
+                    self.show(window, cx);
+                }
+            }
+            Signal::Latest => {
+                self.answer = Some((SharedString::new_static(LATEST), false));
+                self.show(window, cx);
+            }
             Signal::Hotkey(key, down) => self.on_hotkey(key, down, window, cx),
             Signal::Model(line) => {
                 self.model = text(&line);

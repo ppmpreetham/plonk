@@ -31,9 +31,17 @@ use super::{
     voice::VoicePart,
 };
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Note {
+    Changed,
+    CheckUpdates,
+}
+
+pub type Notify = Box<dyn Fn(Note, &mut App)>;
+
 pub struct Panel {
     pub(super) home: PathBuf,
-    changed: Box<dyn Fn(&mut App)>,
+    changed: Notify,
     pub(super) section: Section,
     pub(super) values: Settings<'static>,
     pub(super) fault: Option<SharedString>,
@@ -49,7 +57,7 @@ pub struct Panel {
 impl Panel {
     pub fn new(
         home: PathBuf,
-        changed: Box<dyn Fn(&mut App)>,
+        changed: Notify,
         section: Section,
         window: &mut Window,
         cx: &mut Context<Self>,
@@ -129,7 +137,11 @@ impl Panel {
     }
 
     pub(super) fn tell(&self, cx: &mut App) {
-        (self.changed)(cx);
+        (self.changed)(Note::Changed, cx);
+    }
+
+    pub(super) fn check_updates(&self, cx: &mut App) {
+        (self.changed)(Note::CheckUpdates, cx);
     }
 
     pub(super) fn go(&mut self, section: Section, window: &mut Window, cx: &mut Context<Self>) {
