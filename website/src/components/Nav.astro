@@ -23,6 +23,12 @@ const links = [
         {links.map(([label, href]) => <a class="press" href={href}>{label}</a>)}
       </div>
     </div>
+    <button class="round press" data-theme-toggle aria-label="Switch to light mode">
+      <span class="swap">
+        <Icon name="sun" data-mode="dark" />
+        <Icon name="moon" data-mode="light" />
+      </span>
+    </button>
     <a class="round press" href={repo} target="_blank" rel="noopener" aria-label="Source on GitHub">
       <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d={siGithub.path} /></svg>
     </a>
@@ -140,7 +146,11 @@ const links = [
     place-items: center;
     width: 28px;
     height: 28px;
+    padding: 0;
+    border: 0;
     border-radius: 50%;
+    background: none;
+    cursor: pointer;
     color: color-mix(in oklab, var(--n-ink) 70%, transparent);
   }
 
@@ -155,6 +165,11 @@ const links = [
     content: "";
     position: absolute;
     inset: -6px;
+  }
+
+  .round .swap :global(.icon) {
+    width: 15px;
+    height: 15px;
   }
 
   .mark {
@@ -222,6 +237,35 @@ const links = [
 
 <script>
   import { plonk } from "../scripts/sound";
+
+  const root = document.documentElement;
+  const toggle = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
+  const prefersLight = matchMedia("(prefers-color-scheme: light)");
+  const grounds = { light: "#f7f7f5", dark: "#0a0a0a" };
+
+  const scheme = () => (root.dataset.theme as "light" | "dark" | undefined) ?? (prefersLight.matches ? "light" : "dark");
+
+  const show = () => {
+    const now = scheme();
+    toggle?.querySelectorAll<SVGElement>("[data-mode]").forEach((icon) => icon.classList.toggle("on", icon.dataset.mode === now));
+    toggle?.setAttribute("aria-label", now === "dark" ? "Switch to light mode" : "Switch to dark mode");
+    if (root.dataset.theme) document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => meta.setAttribute("content", grounds[now]));
+  };
+
+  toggle?.addEventListener("click", () => {
+    const next = scheme() === "dark" ? "light" : "dark";
+    const apply = () => {
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem("theme", next);
+      } catch {}
+      show();
+    };
+    if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.startViewTransition(apply);
+    else apply();
+  });
+  prefersLight.addEventListener("change", show);
+  show();
 
   const brand = document.querySelector<HTMLButtonElement>("[data-brand]");
   let taps = 0;
