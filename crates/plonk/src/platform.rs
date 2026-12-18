@@ -99,6 +99,10 @@ impl Front {
 }
 
 #[cfg(not(target_os = "windows"))]
+#[expect(
+    clippy::unused_self,
+    reason = "the same calls as on Windows, where the window in front is remembered"
+)]
 impl Front {
     pub const fn note(&mut self) {}
 
