@@ -1,0 +1,15 @@
+[package]
+name = "plonk-fetch"
+description = "one checked download, for models, themes and updates"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+sha2.workspace = true
+thiserror.workspace = true
+ureq.workspace = true
+
+[lints]
+workspace = true
