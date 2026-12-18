@@ -12,12 +12,14 @@ use crate::{
     config::SECOND_WAKE,
     platform::{RESIZES, wake_frames},
     signal::{Job, Line, Signal, VoiceCmd},
+    update::Wake,
 };
 
 pub struct Wires {
     pub jobs: Sender<Job>,
     pub voice: Sender<VoiceCmd>,
     pub answers: Sender<bool>,
+    pub updates: Sender<Wake>,
     pub keys: UnboundedSender<Signal>,
     pub tray: UnboundedSender<Signal>,
     pub signals: [UnboundedReceiver<Signal>; 5],

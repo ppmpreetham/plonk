@@ -48,6 +48,7 @@ pub enum Signal {
     Ears(bool),
     Recording(bool),
     Update(Line),
+    Latest,
     Hotkey(Key, bool),
     Model(Line),
     NoModel(Line),
@@ -70,6 +71,7 @@ pub enum Item {
     Speak,
     DryRun,
     Autostart,
+    Check,
     More,
     Quit,
 }
@@ -93,7 +95,7 @@ impl Flags {
             Item::Speak => Some(self.speak),
             Item::DryRun => Some(self.dry_run),
             Item::Autostart => Some(self.autostart),
-            Item::Open | Item::More | Item::Quit => None,
+            Item::Open | Item::Check | Item::More | Item::Quit => None,
         }
     }
 }

@@ -47,6 +47,12 @@ impl Panel {
                     .on_click(cx.listener(|panel, _, _, cx| panel.show_file("", cx))),
             )
             .child(
+                Button::new("check-updates")
+                    .icon(Icon::empty().path("icons/download.svg").small())
+                    .label("Check for updates")
+                    .on_click(cx.listener(|panel, _, _, cx| panel.check_updates(cx))),
+            )
+            .child(
                 Button::new("open-readme")
                     .ghost()
                     .icon(Icon::empty().path("icons/book-open.svg").small())

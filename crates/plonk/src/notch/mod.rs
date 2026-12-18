@@ -31,6 +31,7 @@ use super::{
     platform::{Front, RESIZES, fit},
     signal::{Job, Phase, VoiceCmd},
     tray::Tray,
+    update::Wake,
 };
 use companion::Companion;
 use menu::Menu;
@@ -57,6 +58,7 @@ pub struct Notch {
     jobs: Sender<Job>,
     voice: Sender<VoiceCmd>,
     answers: Sender<bool>,
+    updates: Sender<Wake>,
     shortcuts: Shortcuts,
     _active: Subscription,
     home: Box<Path>,
@@ -134,6 +136,7 @@ impl Notch {
             jobs,
             voice,
             answers,
+            updates,
             keys,
             tray,
             signals,
@@ -157,6 +160,7 @@ impl Notch {
             jobs,
             voice,
             answers,
+            updates,
             answer: trouble.map(|why| (text(why), true)),
             shortcuts,
             _active: cx.observe_window_activation(window, Self::on_activation),

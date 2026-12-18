@@ -10,7 +10,7 @@ use gpui_kit::{
 
 use super::{
     config::{HEIGHT, LOGO, LOGO_FILE, MIN_HEIGHT, MIN_WIDTH, TITLE, WIDTH},
-    panel::Panel,
+    panel::{Note, Notify, Panel},
     section::Section,
 };
 
@@ -93,7 +93,7 @@ pub fn init(cx: &mut App) {
     cx.set_global(Shown::default());
 }
 
-pub fn open(home: &Path, cx: &mut App, changed: impl Fn(&mut App) + 'static) {
+pub fn open(home: &Path, cx: &mut App, changed: impl Fn(Note, &mut App) + 'static) {
     show(home, cx, Box::new(changed), (Section::ALL[0], ""), WIDTH);
 }
 
@@ -102,7 +102,7 @@ pub fn preview(
     home: &Path,
     (section, demo, width): (&str, &'static str, f32),
     cx: &mut App,
-    changed: impl Fn(&mut App) + 'static,
+    changed: impl Fn(Note, &mut App) + 'static,
 ) {
     let state = (section.parse().unwrap_or_default(), demo);
     show(home, cx, Box::new(changed), state, width);
@@ -123,7 +123,7 @@ fn raise(cx: &mut App) -> bool {
 fn show(
     home: &Path,
     cx: &mut App,
-    changed: Box<dyn Fn(&mut App)>,
+    changed: Notify,
     (section, demo): (Section, &'static str),
     width: f32,
 ) {

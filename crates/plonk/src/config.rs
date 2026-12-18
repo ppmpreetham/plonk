@@ -20,12 +20,13 @@ pub const REDRAW_WAIT: Duration = Duration::from_millis(120);
 pub const SECOND_WAKE: Duration = Duration::from_secs(1);
 pub const CLOSE_SETTLE: Duration = Duration::from_millis(520);
 
-pub const TRAY: [(&str, Item); 7] = [
+pub const TRAY: [(&str, Item); 8] = [
     ("Open", Item::Open),
     ("Keep listening", Item::Listen),
     ("Speak answers", Item::Speak),
     ("Dry run", Item::DryRun),
     ("Start at login", Item::Autostart),
+    ("Check for updates", Item::Check),
     ("Settings\u{2026}", Item::More),
     ("Quit", Item::Quit),
 ];
@@ -95,6 +96,13 @@ pub const COMPANION_TICK: Duration = Duration::from_millis(16);
 pub const COMPANION_REST: Duration = Duration::from_secs(4);
 
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
+pub const CHECKING: &str = "Checking for updates\u{2026}";
+pub const LATEST: &str = concat!(
+    "plonk ",
+    env!("CARGO_PKG_VERSION"),
+    " is the latest version."
+);
+pub const NO_UPDATER: &str = "the update checker is not running";
 pub const RELEASES: &str = "https://api.github.com/repos/ppmpreetham/plonk/releases/latest";
 pub const SUMS_FILE: &str = "SHA256SUMS";
 pub const CHECK_EVERY: Duration = Duration::from_secs(12 * 60 * 60);

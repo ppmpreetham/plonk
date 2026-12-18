@@ -23,4 +23,5 @@ mod voice;
 mod window;
 
 pub use error::PanelError;
+pub use panel::Note;
 pub use window::{assets, init, open, preview};
