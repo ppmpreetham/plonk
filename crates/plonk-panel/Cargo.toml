@@ -1,0 +1,21 @@
+[package]
+name = "plonk-panel"
+description = "the settings window of plonk"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+plonk-core.workspace = true
+plonk-fetch.workspace = true
+plonk-model.workspace = true
+plonk-prefs.workspace = true
+plonk-voice.workspace = true
+global-hotkey.workspace = true
+gpui-kit.workspace = true
+open.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true
