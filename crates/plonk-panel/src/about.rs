@@ -9,7 +9,7 @@ use gpui_kit::{
 };
 
 use super::{
-    config::{HEADING, LOGO, LOGO_SIDE, README, SMALL_TEXT},
+    config::{HEADING, LOGO, LOGO_SIDE, README, SMALL_TEXT, TITLE},
     panel::Panel,
     row::{Group, Row},
 };
@@ -29,7 +29,7 @@ impl Panel {
                         div()
                             .text_size(px(HEADING))
                             .font_weight(FontWeight::SEMIBOLD)
-                            .child("plonk"),
+                            .child(TITLE),
                     )
                     .child(
                         div()

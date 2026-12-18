@@ -1,6 +1,6 @@
 use std::time::Duration;
 
-pub const TITLE: &str = "plonk";
+pub const TITLE: &str = plonk_prefs::config::APP_NAME;
 pub const WIDTH: f32 = 860.;
 pub const HEIGHT: f32 = 600.;
 pub const MIN_WIDTH: f32 = 600.;
