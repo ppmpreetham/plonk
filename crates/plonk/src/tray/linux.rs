@@ -141,7 +141,21 @@ mod tests {
                 MenuItem::SubMenu(_) | MenuItem::RadioGroup(_) => '?',
             })
             .collect();
-        assert_eq!(shape, "popooxxp-p");
+        let expected: String = TRAY
+            .iter()
+            .flat_map(|&(_, item)| {
+                let mark = match flags.of(item) {
+                    Some(true) => 'x',
+                    Some(false) => 'o',
+                    None => 'p',
+                };
+                (item == Item::Quit)
+                    .then_some('-')
+                    .into_iter()
+                    .chain(once(mark))
+            })
+            .collect();
+        assert_eq!(shape, expected);
         for line in &lines {
             match line {
                 MenuItem::Standard(item) => (item.activate)(&mut menu),
