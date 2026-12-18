@@ -5,59 +5,55 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
 jobs:
   check:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-24.04, macos-15, windows-2025]
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 75
     defaults:
       run:
         working-directory: plonk
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           path: plonk
-      - uses: actions/checkout@v4
-        with:
-          repository: ppmpreetham/pharynx
-          ref: 26b3bc15bbf7c9ddb92eb371f9127a1b474246d3
-          path: pharynx
-      - name: install linux libraries
-        if: runner.os == 'Linux'
-        run: >
-          sudo apt-get update && sudo apt-get install -y
-          clang cmake libasound2-dev libdbus-1-dev libegl-dev libgbm-dev libpipewire-0.3-dev
-          libwayland-dev libxcb1-dev libxcb-randr0-dev libxcb-shm0-dev libxdo-dev
-          libspeechd-dev libxkbcommon-dev libxkbcommon-x11-dev
-          libfontconfig-dev libfreetype-dev libx11-dev libx11-xcb-dev libxi-dev libxtst-dev
-          libvulkan-dev libudev-dev pkg-config
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: ./plonk/.github/actions/setup
         with:
           components: clippy, rustfmt
-      - uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: plonk
       - run: cargo fmt --all --check
       - run: cargo clippy --workspace --all-targets -- -D warnings
       - run: cargo test --workspace
       - run: cargo build --release -p plonk
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: plonk-${{ runner.os }}
+          retention-days: 14
           path: |
             plonk/target/release/plonk
             plonk/target/release/plonk.exe
 
   website:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: website
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm

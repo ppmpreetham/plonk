@@ -1,0 +1,44 @@
+name: setup
+description: pharynx, system libraries, fast linkers, Rust and a shared build cache
+
+inputs:
+  components:
+    description: extra Rust components
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/checkout@v7
+      with:
+        repository: ppmpreetham/pharynx
+        ref: 26b3bc15bbf7c9ddb92eb371f9127a1b474246d3
+        path: pharynx
+
+    - if: runner.os == 'Linux'
+      uses: awalsh128/cache-apt-pkgs-action@v2.0.4
+      with:
+        packages: >-
+          clang cmake libasound2-dev libdbus-1-dev libegl-dev libgbm-dev libpipewire-0.3-dev
+          libwayland-dev libxcb1-dev libxcb-randr0-dev libxcb-shm0-dev libxdo-dev
+          libspeechd-dev libxkbcommon-dev libxkbcommon-x11-dev
+          libfontconfig-dev libfreetype-dev libx11-dev libx11-xcb-dev libxi-dev libxtst-dev
+          libvulkan-dev libudev-dev pkg-config
+        version: "1"
+
+    - if: runner.os == 'Linux'
+      uses: rui314/setup-mold@v1
+
+    - if: runner.os == 'Windows'
+      shell: bash
+      run: echo "CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER=rust-lld.exe" >> "$GITHUB_ENV"
+
+    - uses: dtolnay/rust-toolchain@stable
+      with:
+        components: ${{ inputs.components }}
+
+    - uses: Swatinem/rust-cache@v2
+      with:
+        workspaces: plonk
+        shared-key: plonk
+        cache-on-failure: true
