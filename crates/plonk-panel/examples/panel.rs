@@ -17,6 +17,8 @@ fn main() {
         .with_assets(assets())
         .run(move |cx| {
             init(cx);
-            preview(&home, (&section, demo, width), cx, |_| eprintln!("written"));
+            preview(&home, (&section, demo, width), cx, |_, _| {
+                eprintln!("written");
+            });
         });
 }

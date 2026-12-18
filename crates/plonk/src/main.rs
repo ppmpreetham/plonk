@@ -56,18 +56,19 @@ fn main() -> Result<()> {
     let ((jobs, jobs_in), (answers, answers_in), (voice, voice_in)) =
         (channel(), channel(), channel());
     let ((from_agent, agent_signals), (from_voice, voice_signals)) = (unbounded(), unbounded());
-    let ((from_updater, update_signals), (quit, quitting)) = (unbounded(), channel::<()>());
+    let ((from_updater, update_signals), (updates, wakes)) = (unbounded(), channel());
     let ((keys, key_signals), (tray, tray_signals)) = (unbounded(), unbounded());
     let (home, vars) = (home.as_path(), vars.as_slice());
     thread::scope(|scope| {
         scope.spawn(move || agent::work(home, vars, &jobs_in, &answers_in, &from_agent));
         scope.spawn(move || voice::work(home, &voice_in, &from_voice));
-        scope.spawn(move || update::work(home, &quitting, &from_updater));
+        scope.spawn(move || update::work(home, &wakes, &from_updater));
         notch::run(
             Wires {
                 jobs,
                 voice,
                 answers,
+                updates,
                 keys,
                 tray,
                 signals: [
@@ -80,7 +81,6 @@ fn main() -> Result<()> {
             },
             start,
         );
-        drop(quit);
     });
     Ok(())
 }
