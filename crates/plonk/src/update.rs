@@ -12,8 +12,15 @@ use serde::Deserialize;
 use super::{
     config::{CHECK_EVERY, RELEASES, SETTINGS_FILE, SUMS_FILE, UPDATES_FOLDER, VERSION},
     settings::{self, Settings},
-    signal::{Signal, clip},
+    signal::{Line, Signal, clip},
 };
+
+const UNREACHABLE: &str = "could not reach GitHub to check for updates";
+const UNREADABLE: &str = "GitHub sent an update answer plonk cannot read";
+const NO_DOWNLOAD: &str = "the new version has no download for this computer";
+const DOWNLOAD_FAILED: &str = "the update could not be downloaded";
+
+const QUIET_INSTALL: [&str; 2] = ["/S", "/R"];
 
 const ENDING: &str = if cfg!(target_os = "windows") {
     "-setup.exe"
@@ -59,15 +66,30 @@ fn place(home: &Path, version: &str) -> PathBuf {
         .join(format!("plonk-{version}{ENDING}"))
 }
 
-fn prepare(home: &Path, out: &UnboundedSender<Signal>) -> Option<()> {
-    let config = settings::read(home, SETTINGS_FILE).ok()?;
-    if !Settings::parse(&config, home).ok()?.update {
-        return None;
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Wake {
+    Check,
+}
+
+fn wanted(home: &Path) -> bool {
+    settings::read(home, SETTINGS_FILE)
+        .ok()
+        .and_then(|config| {
+            Settings::parse(&config, home)
+                .ok()
+                .map(|settings| settings.update)
+        })
+        .unwrap_or(false)
+}
+
+fn prepare(home: &Path, asked: bool) -> Result<Option<Line>, &'static str> {
+    if !asked && !wanted(home) {
+        return Ok(None);
     }
-    let found = text(RELEASES).ok()?;
-    let release: Release<'_> = serde_json::from_str(&found).ok()?;
+    let found = text(RELEASES).map_err(|_| UNREACHABLE)?;
+    let release: Release<'_> = serde_json::from_str(&found).map_err(|_| UNREADABLE)?;
     if !is_newer(release.tag_name) {
-        return None;
+        return Ok(None);
     }
     let url = |fits: &dyn Fn(&str) -> bool| {
         release
@@ -80,27 +102,38 @@ fn prepare(home: &Path, out: &UnboundedSender<Signal>) -> Option<()> {
     let to = place(home, version);
     if !to.is_file() {
         let source = Source {
-            url: url(&|name| name.ends_with(ENDING))?,
-            sums: Some(url(&|name| name == SUMS_FILE)?),
+            url: url(&|name| name.ends_with(ENDING)).ok_or(NO_DOWNLOAD)?,
+            sums: Some(url(&|name| name == SUMS_FILE).ok_or(NO_DOWNLOAD)?),
         };
-        fetch(source, &to, &mut |_| ()).ok()?;
+        fetch(source, &to, &mut |_| ()).map_err(|_| DOWNLOAD_FAILED)?;
     }
-    out.unbounded_send(Signal::Update(clip(version))).ok()
+    Ok(Some(clip(version)))
 }
 
-pub fn work(home: &Path, quit: &Receiver<()>, out: &UnboundedSender<Signal>) {
+pub fn work(home: &Path, wake: &Receiver<Wake>, out: &UnboundedSender<Signal>) {
+    let mut asked = false;
     loop {
-        let _ = prepare(home, out);
-        if quit.recv_timeout(CHECK_EVERY) != Err(RecvTimeoutError::Timeout) {
-            return;
+        let signal = match prepare(home, asked) {
+            Ok(Some(version)) => Some(Signal::Update(version)),
+            Ok(None) if asked => Some(Signal::Latest),
+            Err(why) if asked => Some(Signal::Failed(clip(why))),
+            Ok(None) | Err(_) => None,
+        };
+        if let Some(signal) = signal {
+            let _ = out.unbounded_send(signal);
         }
+        asked = match wake.recv_timeout(CHECK_EVERY) {
+            Ok(Wake::Check) => true,
+            Err(RecvTimeoutError::Timeout) => false,
+            Err(RecvTimeoutError::Disconnected) => return,
+        };
     }
 }
 
 pub fn install(home: &Path, version: &str) -> io::Result<()> {
     let new = place(home, version);
     if cfg!(target_os = "windows") {
-        return Command::new(new).spawn().map(drop);
+        return Command::new(new).args(QUIET_INSTALL).spawn().map(drop);
     }
     if cfg!(target_os = "macos") {
         return Command::new("open").arg(new).spawn().map(drop);
