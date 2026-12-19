@@ -3,6 +3,8 @@
 <img src="assets/icon.png" width="88" alt="The plonk icon: a blue square with a notch">
 
 # plonk
+
+[![Listed on Rustyard](https://rustyard.store/badge.svg)](https://rustyard.store/apps/plonk/)
   
 A tiny notch at the top of your screen that listens, looks, and does the work for you, with any model.
 
