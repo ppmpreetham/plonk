@@ -233,30 +233,34 @@ fn ask_session(
     let id = session.rsplit_once('/').map_or("", |(_, id)| id);
     let waited = format!("{}{}/{id}/wait", link.url, Dialect::WAIT);
     let latest = format!("{session}/{}", Dialect::NEWEST);
-    let mut once = |sees: bool, reply: &mut String| {
+    let mut once = |sees: bool, reply: &mut String| -> Result<Result<(), ModelError>, ModelError> {
         write(body, &Question::new(ask, link.route.model, sees, dialect))?;
-        read_into(post(agent, link, &url, body)?, &mut scratch.whole)?;
+        if let Err(error) =
+            post(agent, link, &url, body).and_then(|made| read_into(made, &mut scratch.whole))
+        {
+            return Ok(Err(error));
+        }
         if dialect == Dialect::Released {
-            return read(&scratch.whole, reply);
+            return Ok(read(&scratch.whole, reply));
         }
         drop(post(agent, link, &waited, b"{}")?);
         read_into(get(agent, link, &latest)?, &mut scratch.whole)?;
-        newest(&scratch.whole, reply)
+        Ok(newest(&scratch.whole, reply))
     };
     let sees = !link.blind;
     let mut answered = once(sees, reply);
     if sees
         && matches!(
             answered,
-            Err(ModelError::Status { .. } | ModelError::Refused(_))
+            Ok(Err(ModelError::Status { .. } | ModelError::Refused(_)))
         )
     {
         reply.clear();
         answered = once(false, reply);
-        link.blind = answered.is_ok();
+        link.blind = matches!(answered, Ok(Ok(())));
     }
     close_session(agent, link, &session);
-    answered
+    answered.and_then(|answer| answer)
 }
 
 fn ask_link(
