@@ -107,6 +107,21 @@ Read from each project's own page in December 2026. A dash means the page doesn'
 </details>
 
 <details>
+<summary><b>Set up T3 Code, step by step</b></summary>
+
+1. Open T3 Code and leave it running.
+2. If your browser has never opened this T3, pair it first: run `t3 pair` and open the link it prints.
+3. In plonk's settings, choose `t3code` and press **Sign in**. Your browser opens T3's approval page.
+4. Under **What it may do**, pick **Supervised**, then press **Approve Supervised**. The page starts on
+   **Read only**, which lets plonk sign in but not ask anything.
+5. Press **Show models** and pick one, such as `claudeAgent/claude-haiku-5-5`.
+
+If plonk says it was *approved for read-only access*, sign in again and pick **Supervised**. Each question runs as a
+Supervised thread with no project, which plonk archives when it has the answer.
+
+</details>
+
+<details>
 <summary><b>Settings file</b></summary>
 
 `~/.plonk/config.json` holds only what differs from the default.
