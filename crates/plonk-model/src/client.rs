@@ -11,7 +11,7 @@ use super::{
     cli,
     config::{DATA, DONE, ERROR_EXCERPT, TIMEOUT},
     error::{ModelError, explain, unreachable},
-    opencode::{Dialect, Question, Session, opened, read},
+    opencode::{Dialect, Question, Session, newest, opened, read},
     provider::Wire,
     route::Route,
     service::locate,
@@ -132,7 +132,7 @@ fn post(
     url: &str,
     body: &[u8],
 ) -> Result<Response<Body>, ModelError> {
-    let mut response = link
+    let response = link
         .headers
         .iter()
         .flatten()
@@ -142,6 +142,23 @@ fn post(
         .content_type("application/json")
         .send(body)
         .map_err(|source| unreachable(&link.route.provider, source))?;
+    checked(link, response)
+}
+
+fn get(agent: &Agent, link: &Link<'_>, url: &str) -> Result<Response<Body>, ModelError> {
+    let response = link
+        .headers
+        .iter()
+        .flatten()
+        .fold(agent.get(url), |request, (name, value)| {
+            request.header(*name, value.as_ref())
+        })
+        .call()
+        .map_err(|source| unreachable(&link.route.provider, source))?;
+    checked(link, response)
+}
+
+fn checked(link: &Link<'_>, mut response: Response<Body>) -> Result<Response<Body>, ModelError> {
     let status = response.status();
     if status.is_success() {
         return Ok(response);
@@ -181,7 +198,11 @@ fn open_session(
         match made {
             Ok(Some(id)) => return Ok((dialect, format!("{url}/{id}"))),
             Ok(None) => {}
-            Err(error @ ModelError::Status { status: 404, .. }) => last = error,
+            Err(
+                error @ ModelError::Status {
+                    status: 404 | 405, ..
+                },
+            ) => last = error,
             Err(error) => return Err(error),
         }
     }
@@ -209,10 +230,18 @@ fn ask_session(
     link.locate();
     let (dialect, session) = open_session(agent, link, (&mut *body, &mut *scratch))?;
     let url = format!("{session}/{}", dialect.question());
+    let id = session.rsplit_once('/').map_or("", |(_, id)| id);
+    let waited = format!("{}{}/{id}/wait", link.url, Dialect::WAIT);
+    let latest = format!("{session}/{}", Dialect::NEWEST);
     let mut once = |sees: bool, reply: &mut String| {
         write(body, &Question::new(ask, link.route.model, sees, dialect))?;
         read_into(post(agent, link, &url, body)?, &mut scratch.whole)?;
-        read(&scratch.whole, reply)
+        if dialect == Dialect::Released {
+            return read(&scratch.whole, reply);
+        }
+        drop(post(agent, link, &waited, b"{}")?);
+        read_into(get(agent, link, &latest)?, &mut scratch.whole)?;
+        newest(&scratch.whole, reply)
     };
     let sees = !link.blind;
     let mut answered = once(sees, reply);

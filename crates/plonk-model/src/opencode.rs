@@ -18,6 +18,8 @@ pub enum Dialect {
 
 impl Dialect {
     pub const ALL: [Self; 2] = [Self::Released, Self::Next];
+    pub const WAIT: &'static str = "api/experimental/session";
+    pub const NEWEST: &'static str = "message?type=assistant&order=desc&limit=1";
 
     pub const fn sessions(self) -> &'static str {
         match self {
@@ -29,7 +31,7 @@ impl Dialect {
     pub const fn question(self) -> &'static str {
         match self {
             Self::Released => "message",
-            Self::Next => "generate",
+            Self::Next => "prompt",
         }
     }
 }
@@ -142,7 +144,7 @@ pub enum Question<'a> {
     },
     Next {
         #[serde(serialize_with = "shown")]
-        prompt: Prompt<'a>,
+        text: Prompt<'a>,
         #[serde(skip_serializing_if = "Option::is_none")]
         files: Option<[File<'a>; 1]>,
     },
@@ -164,7 +166,7 @@ impl<'a> Question<'a> {
                     .collect(),
             },
             Dialect::Next => Self::Next {
-                prompt: Prompt(ask),
+                text: Prompt(ask),
                 files: sees.then(|| {
                     [File {
                         uri: url(),
@@ -233,6 +235,41 @@ pub fn read(text: &str, reply: &mut String) -> Result<(), ModelError> {
 }
 
 #[derive(Deserialize)]
+struct Page<'a> {
+    #[serde(borrow, default)]
+    data: Vec<Said<'a>>,
+}
+
+#[derive(Deserialize)]
+struct Said<'a> {
+    #[serde(borrow, default)]
+    content: Vec<Piece<'a>>,
+    #[serde(borrow, default)]
+    error: Option<Failure<'a>>,
+}
+
+#[derive(Deserialize)]
+struct Failure<'a> {
+    #[serde(borrow, default)]
+    message: Cow<'a, str>,
+}
+
+pub fn newest(text: &str, reply: &mut String) -> Result<(), ModelError> {
+    let page: Page<'_> = serde_json::from_str(text)?;
+    let said = page.data.first().ok_or(ModelError::Empty)?;
+    if let Some(failure) = &said.error {
+        return Err(ModelError::Refused(failure.message.as_ref().into()));
+    }
+    reply.extend(
+        said.content
+            .iter()
+            .filter(|piece| piece.r#type == "text")
+            .map(|piece| piece.text.as_ref()),
+    );
+    Ok(())
+}
+
+#[derive(Deserialize)]
 struct Shelf<'a> {
     #[serde(borrow)]
     providers: Vec<Shop<'a>>,
@@ -268,7 +305,7 @@ pub fn shelf(text: &str, each: &mut dyn FnMut(&str)) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use super::{Dialect, ModelError, Session, opened, read, shelf};
+    use super::{Dialect, ModelError, Session, newest, opened, read, shelf};
 
     #[test]
     fn a_session_may_touch_nothing_in_either_dialect() {
@@ -325,5 +362,35 @@ mod tests {
         assert!(read);
         assert_eq!(seen, ["a/eyes", "a/blind"]);
         assert!(!shelf("<!doctype html>", &mut |_| ()));
+    }
+
+    #[test]
+    fn the_newest_reply_gives_its_text_and_skips_its_reasoning() {
+        let mut reply = String::new();
+
+        let read = newest(
+            r#"{"data":[{"type":"assistant","content":[{"type":"reasoning","text":"hm"},{"type":"text","text":"click 1 2"}],"finish":"stop"}],"cursor":{}}"#,
+            &mut reply,
+        );
+
+        assert!(read.is_ok());
+        assert_eq!(reply, "click 1 2");
+    }
+
+    #[test]
+    fn a_failed_reply_is_a_refusal_and_no_reply_is_empty() {
+        let mut reply = String::new();
+
+        let refused = newest(
+            r#"{"data":[{"content":[],"error":{"type":"provider.free-limit","message":"Free usage limit reached.","status":429}}]}"#,
+            &mut reply,
+        );
+        let empty = newest(r#"{"data":[],"cursor":{}}"#, &mut reply);
+
+        assert!(
+            matches!(refused, Err(ModelError::Refused(why)) if why == "Free usage limit reached.")
+        );
+        assert!(matches!(empty, Err(ModelError::Empty)));
+        assert_eq!(reply, "");
     }
 }

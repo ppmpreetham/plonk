@@ -256,9 +256,14 @@ fn a_released_opencode_is_asked_in_a_session_that_is_removed() {
 #[test]
 fn a_newer_opencode_is_asked_in_its_own_words() {
     let (base, server) = serve(&[
-        ("200 OK", "<!doctype html>"),
+        ("405 Method Not Allowed", ""),
         ("200 OK", r#"{"data":{"id":"ses_2"}}"#),
-        ("200 OK", r#"{"data":{"text":"done"}}"#),
+        ("200 OK", r#"{"data":{"id":"msg_1","type":"user"}}"#),
+        ("204 No Content", ""),
+        (
+            "200 OK",
+            r#"{"data":[{"type":"assistant","content":[{"type":"reasoning","text":"hm"},{"type":"text","text":"done"}]}]}"#,
+        ),
         ("204 No Content", ""),
     ]);
     let mut reply = String::new();
@@ -269,6 +274,12 @@ fn a_newer_opencode_is_asked_in_its_own_words() {
     let requests = server.join().expect("the server thread");
     assert!(planned.is_ok());
     assert_eq!(reply, "done");
-    assert!(requests[2].starts_with("POST /v1/api/session/ses_2/generate "));
-    assert!(requests[3].starts_with("DELETE /v1/api/session/ses_2 "));
+    assert!(requests[2].starts_with("POST /v1/api/session/ses_2/prompt "));
+    assert!(requests[2].contains(r#"{"text":"#));
+    assert!(requests[3].starts_with("POST /v1/api/experimental/session/ses_2/wait "));
+    assert!(
+        requests[4]
+            .starts_with("GET /v1/api/session/ses_2/message?type=assistant&order=desc&limit=1 ")
+    );
+    assert!(requests[5].starts_with("DELETE /v1/api/session/ses_2 "));
 }
