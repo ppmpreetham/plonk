@@ -254,6 +254,27 @@ fn a_released_opencode_is_asked_in_a_session_that_is_removed() {
 }
 
 #[test]
+fn a_reply_that_cannot_be_fetched_is_not_asked_again_without_the_picture() {
+    let (base, server) = serve(&[
+        ("405 Method Not Allowed", ""),
+        ("200 OK", r#"{"data":{"id":"ses_3"}}"#),
+        ("200 OK", r#"{"data":{"id":"msg_1","type":"user"}}"#),
+        ("204 No Content", ""),
+        ("503 Service Unavailable", r#"{"message":"busy"}"#),
+        ("204 No Content", ""),
+    ]);
+    let mut reply = String::new();
+
+    let planned =
+        Model::new([route(Wire::OpenCode, &base, "default")]).plan(&ASK, &mut reply, &mut |_| ());
+
+    let requests = server.join().expect("the server thread");
+    assert!(planned.is_err());
+    assert!(requests[4].starts_with("GET /v1/api/session/ses_3/message"));
+    assert!(requests[5].starts_with("DELETE /v1/api/session/ses_3 "));
+}
+
+#[test]
 fn a_newer_opencode_is_asked_in_its_own_words() {
     let (base, server) = serve(&[
         ("405 Method Not Allowed", ""),
