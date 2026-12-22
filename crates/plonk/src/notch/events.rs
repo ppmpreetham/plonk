@@ -185,12 +185,37 @@ impl Notch {
     }
 
     pub(super) fn check_updates(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        if self.updates.send(Wake::Check).is_err() {
-            self.fail(NO_UPDATER);
+        let (said, failed) = if self.updates.send(Wake::Check).is_err() {
+            (NO_UPDATER, true)
         } else {
-            self.answer = Some((SharedString::new_static(CHECKING), false));
+            (CHECKING, false)
+        };
+        self.tell_update(SharedString::new_static(said), failed, window, cx);
+    }
+
+    fn is_checking(&self) -> bool {
+        self.answer
+            .as_ref()
+            .is_some_and(|(said, _)| said == CHECKING)
+    }
+
+    fn tell_update(
+        &mut self,
+        said: SharedString,
+        failed: bool,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        self.answer = Some((said, failed));
+        if self.page == Page::Settings {
+            self.go(Page::Ask, window, cx);
         }
-        self.show(window, cx);
+        if self.open {
+            self.rearm(window, cx);
+        } else {
+            self.show(window, cx);
+        }
+        cx.notify();
     }
 
     fn on_tray(&mut self, item: Item, window: &mut Window, cx: &mut Context<Self>) {
@@ -274,24 +299,20 @@ impl Notch {
             }
             Signal::Update(version) => {
                 self.update = Some(text(&version));
-                if self
-                    .answer
-                    .as_ref()
-                    .is_some_and(|(said, _)| said == CHECKING)
-                {
-                    self.answer = Some((
-                        text(&clip::<80>(format_args!(
-                            "plonk {version} is ready to install."
-                        ))),
-                        false,
-                    ));
-                    self.show(window, cx);
+                if self.is_checking() {
+                    let said = text(&clip::<80>(format_args!(
+                        "plonk {version} is ready to install."
+                    )));
+                    self.tell_update(said, false, window, cx);
                 }
             }
-            Signal::Latest => {
-                self.answer = Some((SharedString::new_static(LATEST), false));
-                self.show(window, cx);
+            Signal::Latest if self.is_checking() => {
+                self.tell_update(SharedString::new_static(LATEST), false, window, cx);
             }
+            Signal::UpdateFailed(why) if self.is_checking() => {
+                self.tell_update(text(&why), true, window, cx);
+            }
+            Signal::Latest | Signal::UpdateFailed(_) => {}
             Signal::Hotkey(key, down) => self.on_hotkey(key, down, window, cx),
             Signal::Model(line) => {
                 self.model = text(&line);

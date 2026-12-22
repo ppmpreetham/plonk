@@ -49,6 +49,7 @@ pub enum Signal {
     Recording(bool),
     Update(Line),
     Latest,
+    UpdateFailed(Line),
     Hotkey(Key, bool),
     Model(Line),
     NoModel(Line),

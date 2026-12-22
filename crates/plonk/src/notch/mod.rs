@@ -280,12 +280,21 @@ impl Notch {
     fn show(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         if !self.open {
             self.set_open(true, window, cx);
-            self.after(self.prefs.linger, window, cx, |notch, window, cx| {
-                if !notch.hovered && notch.confirm.is_none() && !window.is_window_active() {
-                    notch.set_open(false, window, cx);
-                }
-            });
+            self.linger(window, cx);
         }
+    }
+
+    fn rearm(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        self.visit = self.visit.wrapping_add(1);
+        self.linger(window, cx);
+    }
+
+    fn linger(&self, window: &Window, cx: &mut Context<Self>) {
+        self.after(self.prefs.linger, window, cx, |notch, window, cx| {
+            if !notch.hovered && notch.confirm.is_none() && !window.is_window_active() {
+                notch.set_open(false, window, cx);
+            }
+        });
     }
 
     fn after(
