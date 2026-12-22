@@ -5427,7 +5427,7 @@ checksum = "f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548"
 
 [[package]]
 name = "plonk"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "arrayvec",
  "ashpd 0.14.3",
@@ -5456,7 +5456,7 @@ dependencies = [
 
 [[package]]
 name = "plonk-core"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "arrayvec",
  "thiserror 2.0.21",
@@ -5464,7 +5464,7 @@ dependencies = [
 
 [[package]]
 name = "plonk-desktop"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "arboard",
  "enigo",
@@ -5481,7 +5481,7 @@ dependencies = [
 
 [[package]]
 name = "plonk-fetch"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "sha2",
  "thiserror 2.0.21",
@@ -5490,7 +5490,7 @@ dependencies = [
 
 [[package]]
 name = "plonk-model"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "base64 0.22.1",
  "plonk-core",
@@ -5503,7 +5503,7 @@ dependencies = [
 
 [[package]]
 name = "plonk-panel"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "global-hotkey",
  "gpui-kit",
@@ -5518,7 +5518,7 @@ dependencies = [
 
 [[package]]
 name = "plonk-prefs"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "arrayvec",
  "auto-launch",
@@ -5535,7 +5535,7 @@ dependencies = [
 
 [[package]]
 name = "plonk-voice"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "arrayvec",
  "cpal",
