@@ -116,7 +116,7 @@ pub fn work(home: &Path, wake: &Receiver<Wake>, out: &UnboundedSender<Signal>) {
         let signal = match prepare(home, asked) {
             Ok(Some(version)) => Some(Signal::Update(version)),
             Ok(None) if asked => Some(Signal::Latest),
-            Err(why) if asked => Some(Signal::Failed(clip(why))),
+            Err(why) if asked => Some(Signal::UpdateFailed(clip(why))),
             Ok(None) | Err(_) => None,
         };
         if let Some(signal) = signal {

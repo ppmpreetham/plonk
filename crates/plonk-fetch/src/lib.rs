@@ -10,6 +10,8 @@ use thiserror::Error;
 use ureq::Agent;
 
 const CONNECT_TIMEOUT: Duration = Duration::from_secs(20);
+const ANSWER_TIMEOUT: Duration = Duration::from_secs(30);
+const TEXT_TIMEOUT: Duration = Duration::from_secs(60);
 const BLOCK: usize = 64 * 1024;
 const CLIENT: &str = "plonk";
 
@@ -36,9 +38,11 @@ impl<'a> Source<'a> {
     }
 }
 
-fn agent() -> Agent {
+fn agent(whole: Option<Duration>) -> Agent {
     Agent::config_builder()
         .timeout_connect(Some(CONNECT_TIMEOUT))
+        .timeout_recv_response(Some(ANSWER_TIMEOUT))
+        .timeout_global(whole)
         .user_agent(CLIENT)
         .build()
         .into()
@@ -49,7 +53,7 @@ fn failed(url: &str) -> impl Fn(ureq::Error) -> FetchError {
 }
 
 pub fn text(url: &str) -> Result<String, FetchError> {
-    agent()
+    agent(Some(TEXT_TIMEOUT))
         .get(url)
         .call()
         .and_then(|mut response| response.body_mut().read_to_string())
@@ -102,7 +106,10 @@ pub fn fetch(
     to.parent()
         .map_or(Ok(()), fs::create_dir_all)
         .map_err(save)?;
-    let mut response = agent().get(source.url).call().map_err(failed(source.url))?;
+    let mut response = agent(None)
+        .get(source.url)
+        .call()
+        .map_err(failed(source.url))?;
     let total = response.body().content_length();
     let digest = copy(
         response.body_mut().as_reader(),
