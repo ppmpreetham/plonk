@@ -14,11 +14,11 @@
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.1",
     "@fontsource-variable/geist-mono": "^5.3.1",
-    "astro": "^7.5.2"
+    "astro": "^7.5.4"
   },
   "devDependencies": {
     "@astrojs/sitemap": "^3.7.8",
     "@lobehub/icons-static-svg": "^1.107.0",
-    "simple-icons": "^16.41.0"
+    "simple-icons": "^16.42.0"
   }
 }
